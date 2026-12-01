@@ -140,7 +140,7 @@ export function HubTopPickBanner({
         className="group flex flex-col items-stretch overflow-hidden border border-blue-200 text-gray-900 no-underline transition-shadow hover:shadow-lg active:scale-[0.995] sm:flex-row"
         style={{ background: HUB_BANNER_GRADIENT }}
       >
-        <span className="flex h-20 flex-shrink-0 items-center justify-center bg-white px-5 py-4 sm:h-auto sm:w-40">
+        <span className="flex h-16 flex-shrink-0 items-center justify-center bg-white px-5 py-4 sm:h-auto sm:w-32">
           <HubLogo provider={provider} height={48} />
         </span>
         <span className="block min-w-0 flex-1 px-5 py-4">
@@ -224,8 +224,8 @@ export function HubProviderRow({
         <div className="pointer-events-none hidden items-center gap-6 px-5 py-5 sm:flex">
           <div className="flex flex-shrink-0 items-center gap-4">
             <span className="w-7 text-center text-4xl font-bold leading-none text-black">{provider.rank}</span>
-            <div className="flex h-20 w-40 items-center justify-center lg:h-24 lg:w-52">
-              <HubLogo provider={provider} height={96} />
+            <div className="flex h-16 w-32 items-center justify-center lg:h-20 lg:w-44">
+              <HubLogo provider={provider} height={80} />
             </div>
           </div>
 
@@ -245,8 +245,8 @@ export function HubProviderRow({
         <div className="pointer-events-none px-4 pb-3 pt-3 sm:hidden">
           <div className="flex items-center gap-3">
             <span className="text-3xl font-bold leading-none text-black">{provider.rank}</span>
-            <div className="flex h-14 w-32 min-w-0 flex-shrink items-center justify-center">
-              <HubLogo provider={provider} height={56} />
+            <div className="flex h-12 w-28 min-w-0 flex-shrink items-center justify-center">
+              <HubLogo provider={provider} height={48} />
             </div>
             <div className="ml-auto flex-shrink-0">
               <HubRating rating={provider.rating} compact />
