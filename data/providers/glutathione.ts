@@ -254,9 +254,7 @@ const allGlutathioneProviders: Provider[] = [
     shortDescription: 'Rugiet is a men\'s performance-medicine platform trusted by 700,000+ men. Its prescription glutathione is a subcutaneous injection at $149/month, with the consultation, medication and unlimited provider follow-ups included in the price. No lab work is needed to start, refills ship automatically from a licensed U.S. compounding pharmacy, and you can pause or cancel whenever you want.',
     badges: ['All-Inclusive Price'],
     affiliate: {
-      // TODO: swap for Rugiet's glutathione Everflow tracking link once issued
-      // (the sermorelin/ED/TRT offers use get.rugiet.com …&affid=67 links).
-      url: 'https://www.rugiet.com/peptides/glutathione',
+      url: 'https://www.rugiet.com/peptides/glutathione?_ef_transaction_id=&utm_source=everflow&utm_medium=Explore+Treatments&utm_campaign=glutathione-offer&uid=38&oid=1&affid=67',
       network: 'everflow',
     },
     features: [
