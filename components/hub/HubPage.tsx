@@ -15,7 +15,7 @@ import { HubRankedList } from './HubRankedList';
 import { HubFaqList } from './HubFaqList';
 import { HubStickyCta } from './HubStickyCta';
 import { HubFooterBands } from './HubSections';
-import { HubComparisonTable, HubSidebar } from './HubSidebar';
+import { HubComparisonTable } from './HubSidebar';
 
 /**
  * The landing-page template, laid out like the bestdebtoptions.com homepage in
@@ -23,7 +23,7 @@ import { HubComparisonTable, HubSidebar } from './HubSidebar';
  * layout:
  *
  *   1. Compact white hero (H1, intro, updated date, advertiser disclosure)
- *   2. Ranked cards with an interstitial featured-pick banner  |  sticky sidebar
+ *   2. Full-width ranked cards with an interstitial featured-pick banner (no sidebar)
  *   3. Side-by-side comparison table
  *   4. Optional "which option is right for me" section
  *   5. The long-form guide
@@ -140,6 +140,7 @@ export function HubPage({
     generateFAQSchema(faqs.map(({ q, a }) => ({ question: q, answer: a }))),
   ];
 
+  const reviews = providers.filter((p) => p.reviewPath);
   const moreGuides = (guide?.moreGuides ?? HUB_PAGES).filter((link) => link.href !== canonical);
 
   return (
@@ -149,10 +150,10 @@ export function HubPage({
       {/* 1. Hero */}
       <HubHero title={h1} description={metaDescription} />
 
-      {/* 2-6. Main column + sidebar */}
+      {/* 2-6. Main column, full width (no sidebar) */}
       <div className="bdo-container pb-8 pt-5 sm:pb-10 sm:pt-6">
-        <div className="flex flex-col items-start gap-8 lg:flex-row">
-          <div className="w-full min-w-0 flex-1">
+        <div>
+          <div className="w-full min-w-0">
             <section id="rankings" aria-label="Ranked providers" className="scroll-mt-20">
               {initialVisibleCount === null ? (
                 <div className="space-y-3">{rows}</div>
@@ -197,6 +198,19 @@ export function HubPage({
                   <h2 className="section-heading">{guide.heading}</h2>
                   {guide.children}
 
+                  {reviews.length > 0 && (
+                    <div className="prose-editorial mt-8">
+                      <h3 className="mb-2 text-base text-black">Provider Reviews</h3>
+                      <ul>
+                        {reviews.map((p) => (
+                          <li key={p.slug}>
+                            <SmartLink href={p.reviewPath!}>{p.name} Review</SmartLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {moreGuides.length > 0 && (
                     <div className="prose-editorial mt-8">
                       <h3 className="mb-2 text-base text-black">Keep Reading</h3>
@@ -220,8 +234,6 @@ export function HubPage({
               )}
             </div>
           </div>
-
-          <HubSidebar providers={providers} vertical={vertical} guides={moreGuides} />
         </div>
       </div>
 

@@ -20,7 +20,7 @@ import { generateBaseMetadata } from '@/lib/seo-schema';
 /**
  * /best-glutathione-injections/ — the injection-only view of the comparison.
  * Same editorial order as the homepage, narrowed to the providers that publish a
- * subcutaneous injection format, capped at seven (MAX_INJECTION_PROVIDERS). The guide is about the injection itself: dose and supply,
+ * subcutaneous injection format, capped at eight (MAX_INJECTION_PROVIDERS). The guide is about the injection itself: dose and supply,
  * what ships in the box, frequency and site care.
  */
 
@@ -42,6 +42,7 @@ const POSITIONING: Record<string, string> = {
   eden: '$95 first month, FSA/HSA eligible',
   lttl: '$89 first month, home kit included',
   embody: '$49 first month, 200–2,000mg dosing',
+  rugiet: '$149/mo, no labs needed to start',
 };
 
 const FAQS = [

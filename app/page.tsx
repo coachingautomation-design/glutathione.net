@@ -50,6 +50,7 @@ const POSITIONING: Record<string, string> = {
   lttl: '$89 first month, injection kit included',
   embody: '$49 first month, then $99',
   readyrx: '$99/mo, locked in forever',
+  rugiet: '$149/mo, unlimited follow-ups included',
 };
 
 const GUIDE_CONTENTS = [

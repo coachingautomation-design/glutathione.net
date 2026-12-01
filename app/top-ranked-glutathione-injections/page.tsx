@@ -64,6 +64,10 @@ const REASONS: Record<string, { standout: string; tradeOff: string }> = {
     standout: '$49 first month, then $99, with 200–2,000mg dosing',
     tradeOff: 'The $49 first month is a limited-time sale',
   },
+  rugiet: {
+    standout: 'Consult, meds and unlimited follow-ups in one $149/month price',
+    tradeOff: 'Highest monthly price among the injections ranked here',
+  },
 };
 
 const POSITIONING: Record<string, string> = Object.fromEntries(

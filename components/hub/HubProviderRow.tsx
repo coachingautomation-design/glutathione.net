@@ -33,14 +33,14 @@ function Check({ className = 'mt-0.5 h-3.5 w-3.5' }: { className?: string }) {
 
 export function HubLogo({ provider, height = 40, left = false }: { provider: EdHubProvider; height?: number; left?: boolean }) {
   if (!provider.logoUrl) {
-    return <span className="text-center text-sm font-bold leading-tight text-gray-800">{provider.logoText}</span>;
+    return <span className="text-center text-lg font-bold leading-tight text-gray-800">{provider.logoText}</span>;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={provider.logoUrl}
       alt={`${provider.name} logo`}
-      width={150}
+      width={220}
       height={height}
       className="max-h-full max-w-full object-contain"
       style={left ? { objectPosition: 'left center' } : undefined}
@@ -50,18 +50,18 @@ export function HubLogo({ provider, height = 40, left = false }: { provider: EdH
 }
 
 /** Boxed score: blue-and-red number tile, then the wording and stars in one bordered box. */
-export function HubRating({ rating }: { rating: number }) {
+export function HubRating({ rating, compact = false }: { rating: number; compact?: boolean }) {
   return (
     <div className="flex w-full items-stretch border border-gray-200 bg-white">
       <span
-        className="flex items-center justify-center px-2.5 py-1.5 text-xl font-bold leading-none text-white"
+        className={`flex items-center justify-center font-bold leading-none text-white ${compact ? 'px-2.5 py-1.5 text-xl' : 'px-3 py-2 text-3xl'}`}
         style={{ background: HUB_SCORE }}
       >
         {rating.toFixed(1)}
       </span>
-      <div className="flex flex-col justify-center gap-0.5 px-2 py-1">
-        <span className="text-[10px] font-bold uppercase leading-none tracking-wider text-gray-800">{scoreWording(rating)}</span>
-        <HubStars rating={rating} size={12} />
+      <div className={`flex flex-col justify-center ${compact ? 'gap-0.5 px-2 py-1' : 'gap-1 px-2.5 py-1.5'}`}>
+        <span className={`font-bold ${compact ? 'text-[10px]' : 'text-xs'} uppercase leading-none tracking-wider text-gray-800`}>{scoreWording(rating)}</span>
+        <HubStars rating={rating} size={compact ? 12 : 16} />
       </div>
     </div>
   );
@@ -69,7 +69,7 @@ export function HubRating({ rating }: { rating: number }) {
 
 function Badge({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap bg-brand px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+    <span className="inline-flex items-center gap-1 whitespace-nowrap bg-brand px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
       ✓ {label}
     </span>
   );
@@ -91,21 +91,21 @@ export function HubVisitButton({
       provider={provider}
       vertical={vertical}
       placement={placement}
-      className={`relative z-[2] flex w-full items-center justify-center gap-1.5 px-4 py-2 text-sm font-bold text-white transition-all duration-150 hover:brightness-110 active:scale-[0.98] ${className}`}
+      className={`relative z-[2] flex w-full items-center justify-center gap-2 px-4 py-3 text-lg font-bold text-white transition-all duration-150 hover:brightness-110 active:scale-[0.98] ${className}`}
       style={{ backgroundColor: HUB_CTA }}
     >
       <span className="whitespace-nowrap">Visit Site</span>
-      <ArrowIcon />
+      <ArrowIcon size={20} />
     </HubLink>
   );
 }
 
 function Highlights({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-1">
+    <ul className="space-y-1.5">
       {items.map((h) => (
-        <li key={h} className="flex items-start gap-1.5 text-[13px] leading-snug text-gray-800">
-          <Check />
+        <li key={h} className="flex items-start gap-2 text-base leading-snug text-gray-800">
+          <Check className="mt-1 h-4 w-4" />
           <span>{h}</span>
         </li>
       ))}
@@ -137,24 +137,24 @@ export function HubTopPickBanner({
         vertical={vertical}
         placement="list"
         label={`${text}: visit ${provider.name}`}
-        className="group flex flex-col items-stretch overflow-hidden text-white no-underline transition-shadow hover:shadow-lg active:scale-[0.995] sm:flex-row"
+        className="group flex flex-col items-stretch overflow-hidden border border-blue-200 text-gray-900 no-underline transition-shadow hover:shadow-lg active:scale-[0.995] sm:flex-row"
         style={{ background: HUB_BANNER_GRADIENT }}
       >
-        <span className="flex h-20 flex-shrink-0 items-center justify-center bg-white/95 px-5 py-4 sm:h-auto sm:w-40">
+        <span className="flex h-20 flex-shrink-0 items-center justify-center bg-white px-5 py-4 sm:h-auto sm:w-40">
           <HubLogo provider={provider} height={48} />
         </span>
         <span className="block min-w-0 flex-1 px-5 py-4">
-          <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75">
+          <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-blue-800">
             Our #{provider.rank} pick · {provider.name}
           </span>
-          <span className="mb-2 block font-merri text-lg font-bold leading-snug text-white sm:text-xl">{text}</span>
+          <span className="mb-2 block font-merri text-lg font-bold leading-snug text-gray-900 sm:text-xl">{text}</span>
           <span className="flex items-center gap-1.5 text-sm">
             <HubStars rating={provider.rating} size={16} />
             <span className="ml-1 font-semibold">{provider.rating.toFixed(1)}/10</span>
-            <span className="text-white/70">· {scoreWording(provider.rating).toLowerCase()}</span>
+            <span className="text-gray-600">· {scoreWording(provider.rating).toLowerCase()}</span>
           </span>
         </span>
-        <span className="flex flex-shrink-0 flex-col justify-center gap-1.5 bg-white/10 px-5 py-4 sm:w-56">
+        <span className="flex flex-shrink-0 flex-col justify-center gap-1.5 bg-blue-100/70 px-5 py-4 sm:w-56">
           <span
             className="flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white transition-all duration-150 group-hover:brightness-110"
             style={{ background: HUB_CTA }}
@@ -162,7 +162,7 @@ export function HubTopPickBanner({
             <span className="whitespace-nowrap">Visit Site</span>
             <ArrowIcon />
           </span>
-          <span className="block text-center text-[11px] leading-tight text-white/75">On {provider.name}&apos;s Website</span>
+          <span className="block text-center text-[11px] leading-tight text-gray-600">On {provider.name}&apos;s Website</span>
         </span>
       </HubLink>
       <p className="mt-1 text-[11px] text-gray-600">
@@ -221,35 +221,35 @@ export function HubProviderRow({
         <HubCardOverlay provider={provider} vertical={vertical} placement={placement} />
 
         {/* Desktop (sm+): rank+logo | name+bullets | score+CTA */}
-        <div className="pointer-events-none hidden items-center gap-5 px-4 py-3.5 sm:flex">
-          <div className="flex flex-shrink-0 items-center gap-3">
-            <span className="w-5 text-center text-2xl font-bold leading-none text-black">{provider.rank}</span>
-            <div className="flex h-11 w-24 items-center justify-center">
-              <HubLogo provider={provider} height={44} />
+        <div className="pointer-events-none hidden items-center gap-6 px-5 py-5 sm:flex">
+          <div className="flex flex-shrink-0 items-center gap-4">
+            <span className="w-7 text-center text-4xl font-bold leading-none text-black">{provider.rank}</span>
+            <div className="flex h-20 w-40 items-center justify-center lg:h-24 lg:w-52">
+              <HubLogo provider={provider} height={96} />
             </div>
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="mb-1.5 text-base font-bold leading-snug text-black">{provider.name}</h3>
+            <h3 className="mb-2 text-xl font-bold leading-snug text-black lg:text-2xl">{provider.name}</h3>
             <Highlights items={highlights} />
           </div>
 
-          <div className="pointer-events-auto flex w-44 flex-shrink-0 flex-col items-stretch gap-1.5">
+          <div className="pointer-events-auto flex w-56 flex-shrink-0 flex-col items-stretch gap-1.5">
             <HubRating rating={provider.rating} />
             <HubVisitButton provider={provider} vertical={vertical} placement={placement} />
-            <p className="text-center text-[10px] leading-tight text-gray-500">On {provider.name}&apos;s Website</p>
+            <p className="text-center text-sm leading-tight text-gray-500">On {provider.name}&apos;s Website</p>
           </div>
         </div>
 
         {/* Mobile (<sm) */}
         <div className="pointer-events-none px-4 pb-3 pt-3 sm:hidden">
           <div className="flex items-center gap-3">
-            <span className="text-xl font-bold leading-none text-black">{provider.rank}</span>
-            <div className="flex h-9 w-20 flex-shrink-0 items-center justify-center">
-              <HubLogo provider={provider} height={36} />
+            <span className="text-3xl font-bold leading-none text-black">{provider.rank}</span>
+            <div className="flex h-14 w-32 min-w-0 flex-shrink items-center justify-center">
+              <HubLogo provider={provider} height={56} />
             </div>
             <div className="ml-auto flex-shrink-0">
-              <HubRating rating={provider.rating} />
+              <HubRating rating={provider.rating} compact />
             </div>
           </div>
           <h3 className="sr-only">{provider.name}</h3>
@@ -257,14 +257,14 @@ export function HubProviderRow({
             <Highlights items={highlights} />
           </div>
           <div className="pointer-events-auto">
-            <HubVisitButton provider={provider} vertical={vertical} placement={placement} className="mt-3 py-2.5" />
+            <HubVisitButton provider={provider} vertical={vertical} placement={placement} className="mt-3 py-3" />
           </div>
         </div>
       </div>
 
       {/* Footer strip: key facts + summary toggle */}
-      <div className="relative z-[2] flex flex-col justify-between gap-1.5 border-t border-gray-100 bg-gray-50/60 px-4 py-2 sm:flex-row sm:items-center">
-        <dl className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs">
+      <div className="relative z-[2] flex flex-col justify-between gap-1.5 border-t border-gray-100 bg-gray-50/60 px-5 py-3 sm:flex-row sm:items-center">
+        <dl className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
           <div className="flex min-w-0 gap-1">
             <dt className="flex-shrink-0 text-gray-500">Best for:</dt>
             <dd className="font-semibold text-gray-900">{provider.bestFor}</dd>
@@ -277,7 +277,7 @@ export function HubProviderRow({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="inline-flex items-center gap-1 self-start whitespace-nowrap text-xs font-semibold text-brand hover:underline sm:self-auto"
+          className="inline-flex items-center gap-1 self-start whitespace-nowrap text-sm font-semibold text-brand hover:underline sm:self-auto"
           aria-expanded={expanded}
           aria-controls={summaryId}
         >
@@ -289,21 +289,21 @@ export function HubProviderRow({
       </div>
 
       {expanded && (
-        <div id={summaryId} className="relative z-[2] grid gap-4 border-t border-gray-100 bg-gray-50 px-4 pb-4 pt-3 sm:grid-cols-2">
+        <div id={summaryId} className="relative z-[2] grid gap-5 border-t border-gray-100 bg-gray-50 px-5 pb-5 pt-4 sm:grid-cols-2">
           <div>
-            <p className="text-sm leading-relaxed text-gray-700">{provider.tagline}</p>
+            <p className="text-base leading-relaxed text-gray-700">{provider.tagline}</p>
             {provider.reviewPath && (
-              <SmartLink href={provider.reviewPath} className="mt-2 inline-block text-xs font-semibold text-brand hover:underline">
+              <SmartLink href={provider.reviewPath} className="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
                 Read our full {provider.name} review →
               </SmartLink>
             )}
           </div>
           <div>
-            <h4 className="mb-1.5 font-sans text-xs font-bold uppercase tracking-wide text-green-700">Why we picked it</h4>
+            <h4 className="mb-2 font-sans text-sm font-bold uppercase tracking-wide text-green-700">Why we picked it</h4>
             <ul className="space-y-1">
               {provider.differentiators.map((d) => (
-                <li key={d} className="flex items-start gap-1.5 text-[13px] text-gray-800">
-                  <Check />
+                <li key={d} className="flex items-start gap-2 text-[15px] text-gray-800">
+                  <Check className="mt-1 h-4 w-4" />
                   <span>{d}</span>
                 </li>
               ))}

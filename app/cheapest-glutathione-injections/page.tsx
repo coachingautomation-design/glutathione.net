@@ -52,6 +52,7 @@ const POSITIONING: Record<string, string> = {
   eden: '$95 first month, FSA/HSA eligible',
   embody: '$49 first month, then $99',
   shed: '20% off the first month',
+  rugiet: '$149/mo, follow-ups included',
 };
 
 const FAQS = [

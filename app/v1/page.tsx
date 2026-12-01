@@ -57,6 +57,7 @@ const POSITIONING: Record<string, string> = {
   lttl: 'From $79/month, same price every dose',
   embody: 'Flat $99/month, 1–2 day shipping',
   readyrx: 'Injection or spray, no membership',
+  rugiet: '$149/mo, unlimited follow-ups included',
 };
 
 const GUIDE_CONTENTS = [

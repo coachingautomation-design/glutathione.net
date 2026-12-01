@@ -56,6 +56,7 @@ const POSITIONING: Record<string, string> = {
   readyrx: sixMonthLabel('readyrx') ?? '',
   shed: '20% off month one, coaching included',
   eden: '$95 first month, renewal not published',
+  rugiet: sixMonthLabel('rugiet') ?? '',
 };
 
 const FAQS = [

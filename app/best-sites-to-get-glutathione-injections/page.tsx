@@ -42,6 +42,7 @@ const POSITIONING: Record<string, string> = {
   eden: 'Best for FSA/HSA payment',
   lttl: 'Most support included',
   embody: 'Lowest first month, $49',
+  rugiet: 'Best all-inclusive price, $149/mo',
 };
 
 const FAQS = [
