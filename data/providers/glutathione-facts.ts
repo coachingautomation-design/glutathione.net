@@ -147,6 +147,20 @@ export const GLUTATHIONE_FACTS: Record<string, GlutathioneFacts> = {
     injectionMonthly: 99,
     injectionDose: 'Personalised dosing from 200mg to 2000mg',
   },
+  rugiet: {
+    slug: 'rugiet',
+    formats: ['Injection'],
+    injection: true,
+    entryPrice: 149,
+    entryLabel: '$149/month',
+    ongoingLabel: '$149/month',
+    ongoingPrice: 149,
+    included: 'Consultation, prescription medication, unlimited provider follow-ups; HSA/FSA eligible',
+    watchOut: 'Highest monthly price among the injection providers ranked here',
+    injectionEntry: 149,
+    injectionMonthly: 149,
+    injectionDose: 'Subcutaneous injection several times a week, as prescribed',
+  },
   bmimd: {
     slug: 'bmimd',
     formats: ['Injection'],
@@ -198,7 +212,7 @@ export function factsFor(slug: string): GlutathioneFacts {
 }
 
 /** The injection pages list at most this many providers. */
-export const MAX_INJECTION_PROVIDERS = 7;
+export const MAX_INJECTION_PROVIDERS = 8;
 
 /** Providers that publish a subcutaneous injection format, in editorial order, capped at MAX_INJECTION_PROVIDERS. */
 export const injectionProviders: Provider[] = glutathioneProviders

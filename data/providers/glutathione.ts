@@ -244,6 +244,60 @@ const allGlutathioneProviders: Provider[] = [
     ],
   },
   {
+    slug: 'rugiet',
+    name: 'Rugiet',
+    logoText: 'Rugiet',
+    logoUrl: '/logos/rugiet.png',
+    rating: 9.58,
+    stars: 4.79,
+    tagline: '$149/mo — Consult, Meds & Follow-Ups Included',
+    shortDescription: 'Rugiet is a men\'s performance-medicine platform trusted by 700,000+ men. Its prescription glutathione is a subcutaneous injection at $149/month, with the consultation, medication and unlimited provider follow-ups included in the price. No lab work is needed to start, refills ship automatically from a licensed U.S. compounding pharmacy, and you can pause or cancel whenever you want.',
+    badges: ['All-Inclusive Price'],
+    affiliate: {
+      // TODO: swap for Rugiet's glutathione Everflow tracking link once issued
+      // (the sermorelin/ED/TRT offers use get.rugiet.com …&affid=67 links).
+      url: 'https://www.rugiet.com/peptides/glutathione',
+      network: 'everflow',
+    },
+    features: [
+      'Consult, meds & unlimited follow-ups included',
+      'No lab work needed to start',
+      'HSA/FSA eligible, pause or cancel anytime',
+    ],
+    pros: [
+      'One $149/month price covers the consultation, medication and unlimited provider follow-ups',
+      'No lab work required before you start',
+      'Prepared by a licensed U.S. compounding pharmacy, refills ship automatically',
+      'HSA/FSA eligible',
+      'Pause or cancel whenever you want',
+    ],
+    cons: [
+      'Higher monthly price than most injection programmes on this page',
+      'Injection only, no nasal spray or patch option',
+      'Compounded glutathione, not an FDA-approved finished product',
+    ],
+    priceRange: '$149/month, all-inclusive',
+    bestFor: 'Men who want glutathione from an established performance-medicine platform with unlimited provider follow-ups in one price',
+    faq: [
+      {
+        question: 'How much does Rugiet glutathione cost?',
+        answer: 'Rugiet lists its prescription glutathione injection at $149/month. Your consultation, prescription medication and unlimited provider follow-ups are included, with no hidden fees.',
+      },
+      {
+        question: 'How is Rugiet glutathione taken?',
+        answer: 'As a subcutaneous injection, typically several times a week. Your Rugiet provider sets the dosing schedule after reviewing your intake.',
+      },
+      {
+        question: 'Do I need lab work to start Rugiet glutathione?',
+        answer: 'No. Rugiet\'s brief medical intake covers your symptoms, goals and health history, and no lab work is needed before you get started. A licensed provider reviews your intake before any prescription is written.',
+      },
+      {
+        question: 'Is Rugiet glutathione FDA-approved?',
+        answer: 'No. Rugiet\'s glutathione is prepared by a licensed U.S. compounding pharmacy; compounded drugs are not FDA-approved and are not reviewed for safety or effectiveness before reaching patients.',
+      },
+    ],
+  },
+  {
     slug: 'hone',
     // Hidden from every listing by request; the entry is kept for direct lookups.
     hidden: true,
