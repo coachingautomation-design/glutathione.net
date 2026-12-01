@@ -17,11 +17,11 @@ const config: Config = {
         // action, a very dark navy band, cream/sand surfaces. Values live as CSS
         // variables in app/globals.css.
         // Comparison layout (components/hub): bestdebtoptions.com's structure in
-        // glutathione.net's blue (brand) and red (calls to action) palette.
+        // glutathione.net's blue palette (brand + blue calls to action).
         brand: {
           DEFAULT: '#1e40af',
           dark: '#1e3a8a',
-          cta: '#dc2626',
+          cta: '#2563eb',
         },
         rule: '#d1d1d1',
         ink: 'var(--ink)',

@@ -1,6 +1,6 @@
 /**
  * Design tokens for the live comparison layout: bestdebtoptions.com's
- * structure in glutathione.net's blue-and-red palette. The original EdHubPage
+ * structure in glutathione.net's blue palette. The original EdHubPage
  * palette is frozen in components/ed/theme.ts for the -v1 pages.
  *
  * Plain values (no CSS variables), so they are safe as SVG attributes too.
@@ -10,12 +10,12 @@
 export const HUB_HEADING = '#1e40af';
 /** Score tile on the rating box. */
 export const HUB_SCORE = '#1e40af';
-/** Every call to action: red, AA against white text. */
-export const HUB_CTA = '#dc2626';
+/** Every call to action: blue, AA against white text. */
+export const HUB_CTA = '#2563eb';
 /** Score wording / small accent text. */
 export const HUB_ACCENT = '#1d4ed8';
-/** Featured-pick banner gradient. */
-export const HUB_BANNER_GRADIENT = 'linear-gradient(120deg, #172554 0%, #1e3a8a 60%, #1e40af 100%)';
+/** Featured-pick banner gradient: light blue, carries dark text. */
+export const HUB_BANNER_GRADIENT = 'linear-gradient(120deg, #eff6ff 0%, #dbeafe 100%)';
 
 export const HUB_TEXT = '#1a1a1a';
 export const HUB_STAR_FILL = '#F3B42C';

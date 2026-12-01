@@ -137,24 +137,24 @@ export function HubTopPickBanner({
         vertical={vertical}
         placement="list"
         label={`${text}: visit ${provider.name}`}
-        className="group flex flex-col items-stretch overflow-hidden text-white no-underline transition-shadow hover:shadow-lg active:scale-[0.995] sm:flex-row"
+        className="group flex flex-col items-stretch overflow-hidden border border-blue-200 text-gray-900 no-underline transition-shadow hover:shadow-lg active:scale-[0.995] sm:flex-row"
         style={{ background: HUB_BANNER_GRADIENT }}
       >
-        <span className="flex h-20 flex-shrink-0 items-center justify-center bg-white/95 px-5 py-4 sm:h-auto sm:w-40">
+        <span className="flex h-20 flex-shrink-0 items-center justify-center bg-white px-5 py-4 sm:h-auto sm:w-40">
           <HubLogo provider={provider} height={48} />
         </span>
         <span className="block min-w-0 flex-1 px-5 py-4">
-          <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75">
+          <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-blue-800">
             Our #{provider.rank} pick · {provider.name}
           </span>
-          <span className="mb-2 block font-merri text-lg font-bold leading-snug text-white sm:text-xl">{text}</span>
+          <span className="mb-2 block font-merri text-lg font-bold leading-snug text-gray-900 sm:text-xl">{text}</span>
           <span className="flex items-center gap-1.5 text-sm">
             <HubStars rating={provider.rating} size={16} />
             <span className="ml-1 font-semibold">{provider.rating.toFixed(1)}/10</span>
-            <span className="text-white/70">· {scoreWording(provider.rating).toLowerCase()}</span>
+            <span className="text-gray-600">· {scoreWording(provider.rating).toLowerCase()}</span>
           </span>
         </span>
-        <span className="flex flex-shrink-0 flex-col justify-center gap-1.5 bg-white/10 px-5 py-4 sm:w-56">
+        <span className="flex flex-shrink-0 flex-col justify-center gap-1.5 bg-blue-100/70 px-5 py-4 sm:w-56">
           <span
             className="flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white transition-all duration-150 group-hover:brightness-110"
             style={{ background: HUB_CTA }}
@@ -162,7 +162,7 @@ export function HubTopPickBanner({
             <span className="whitespace-nowrap">Visit Site</span>
             <ArrowIcon />
           </span>
-          <span className="block text-center text-[11px] leading-tight text-white/75">On {provider.name}&apos;s Website</span>
+          <span className="block text-center text-[11px] leading-tight text-gray-600">On {provider.name}&apos;s Website</span>
         </span>
       </HubLink>
       <p className="mt-1 text-[11px] text-gray-600">
