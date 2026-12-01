@@ -2,8 +2,7 @@ import { HubDisclosureToggle } from './HubDisclosureToggle';
 
 /**
  * Compact white hero in the bestdebtoptions.com layout: serif H1, one-line
- * intro, updated date and the advertiser-disclosure toggle, then a jump link to
- * the rankings. `id="hero-section"` is what the sticky offer bar watches.
+ * intro, updated date and the advertiser-disclosure toggle. `id="hero-section"` is what the sticky offer bar watches.
  */
 
 const UPDATED_DATE = () => new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -24,15 +23,6 @@ export function HubHero({ title, description }: { title: string; description?: s
           </span>
           <HubDisclosureToggle />
         </div>
-        <a
-          href="#rankings"
-          className="mt-4 inline-flex items-center gap-1.5 bg-brand px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark"
-        >
-          See Our Top Picks
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </a>
       </div>
     </section>
   );
