@@ -74,9 +74,9 @@ export default function DomainInquiryForm() {
         <label className="block text-sm font-medium text-neutral-800">
           Interested in
           <span className="relative block">
-            <select name="interest" defaultValue="Buy Now ($25,000)" className={SELECT_CLASS}>
-              <option>Buy Now ($25,000)</option>
-              <option>Lease to Own ($30,000 / 12 months)</option>
+            <select name="interest" defaultValue="Buying the domain" className={SELECT_CLASS}>
+              <option>Buying the domain</option>
+              <option>Payment options</option>
               <option>Making an offer</option>
               <option>Other question</option>
             </select>

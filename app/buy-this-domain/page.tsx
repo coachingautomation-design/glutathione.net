@@ -5,20 +5,18 @@ import DomainInquiryForm from '@/components/DomainInquiryForm';
 export const metadata: Metadata = generateBaseMetadata({
   title: 'Buy This Domain | Glutathione.net Is For Sale',
   description:
-    'Glutathione.net is for sale. Buy it outright for $25,000 USD, or lease to own for $30,000 over 12 months with a $5,000 first payment.',
+    'Glutathione.net is for sale. Contact us to discuss pricing and payment options.',
   canonical: '/buy-this-domain',
 });
 
-const BUY_NOW_URL = 'https://www.spaceship.com/s/buy/glutathione.net/GmGgiDBH3T3i9lKK';
 const CONTACT_EMAIL = 'glutathione@exploretreatments.com';
-const buyNowMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Glutathione.net: Buy Now')}`;
-const leaseMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Glutathione.net: Lease to Own')}`;
+const contactMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Glutathione.net: Domain Inquiry')}`;
 
 const HIGHLIGHTS = [
   'Exact-match .net for "glutathione", a widely searched wellness and longevity ingredient',
   'Short, memorable, easy to spell, and works for a brand, clinic, supplement line, or content site',
   'Ships with a live comparison site that already covers injections, nasal sprays and patches',
-  'Secure checkout and domain transfer handled by Spaceship',
+  'Secure, professional domain transfer once terms are agreed',
 ];
 
 export default function BuyThisDomainPage() {
@@ -31,66 +29,27 @@ export default function BuyThisDomainPage() {
             Glutathione<span className="text-primary-600">.net</span> is for sale
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-neutral-700">
-            Buy this domain outright through Spaceship, or email us to buy now or set up a 12-month lease-to-own plan.
+            Interested in this domain? Email us and we can discuss it.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-10">
           <section
-            aria-labelledby="buy-now-heading"
-            className="flex flex-col rounded-2xl border-2 border-primary-600 bg-white p-6 shadow-md"
+            aria-labelledby="contact-heading"
+            className="mx-auto flex max-w-xl flex-col rounded-2xl border-2 border-primary-600 bg-white p-6 text-center shadow-md"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary-600">Own it today</p>
-            <h2 id="buy-now-heading" className="mt-1 text-xl font-bold text-neutral-900">
-              Buy Now
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary-600">Let&apos;s talk</p>
+            <h2 id="contact-heading" className="mt-1 text-xl font-bold text-neutral-900">
+              Contact Us About This Domain
             </h2>
-            <p className="mt-4">
-              <span className="text-4xl font-bold text-neutral-900">$25,000</span>{' '}
-              <span className="text-sm font-medium text-neutral-500">USD</span>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+              Email us and we can discuss pricing, payment options, and next steps.
             </p>
-            <p className="mt-1 text-sm text-neutral-600">One-time payment</p>
-            <ul className="mb-6 mt-5 space-y-2 text-sm text-neutral-700">
-              <li>Full ownership transferred right after payment</li>
-              <li>Lowest total price</li>
-            </ul>
             <a
-              href={BUY_NOW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-auto block rounded-lg bg-primary-600 px-5 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-300"
+              href={contactMailto}
+              className="mt-6 block rounded-lg bg-primary-600 px-5 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-300"
             >
-              Buy Now for $25,000
-            </a>
-            <a
-              href={buyNowMailto}
-              className="mt-3 block text-center text-sm font-medium text-primary-700 underline hover:text-primary-800"
-            >
-              Or email us to buy now
-            </a>
-          </section>
-
-          <section
-            aria-labelledby="lease-heading"
-            className="flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-secondary-700">Pay over time</p>
-            <h2 id="lease-heading" className="mt-1 text-xl font-bold text-neutral-900">
-              Lease to Own
-            </h2>
-            <p className="mt-4">
-              <span className="text-4xl font-bold text-neutral-900">$30,000</span>{' '}
-              <span className="text-sm font-medium text-neutral-500">USD over 12 months</span>
-            </p>
-            <p className="mt-1 text-sm text-neutral-600">$5,000 first-month payment</p>
-            <ul className="mb-6 mt-5 space-y-2 text-sm text-neutral-700">
-              <li>Start using the domain after the first payment</li>
-              <li>Ownership transfers once the plan is paid in full</li>
-            </ul>
-            <a
-              href={leaseMailto}
-              className="mt-auto block rounded-lg border-2 border-primary-600 bg-white px-5 py-3 text-center text-base font-semibold text-primary-700 transition-colors hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-primary-300"
-            >
-              Email Us About Lease to Own
+              Email Us
             </a>
           </section>
         </div>
@@ -119,7 +78,7 @@ export default function BuyThisDomainPage() {
         </section>
 
         <p className="mt-10 text-xs leading-relaxed text-neutral-500">
-          Prices are in US dollars. Buy Now payment, escrow and transfer are handled by Spaceship under its terms; lease-to-own terms are arranged by email.
+          Pricing, payment terms and transfer details are arranged by email.
         </p>
       </div>
     </div>
