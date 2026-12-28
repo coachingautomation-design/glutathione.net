@@ -1,6 +1,7 @@
 import {
   AuthorityLink,
   GuideCallout,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideLink,
@@ -8,7 +9,6 @@ import {
   GuideText,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { glutathionePatchProviders } from '@/data/providers/glutathione-patch';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
 import { generateBaseMetadata } from '@/lib/seo-schema';
@@ -50,10 +50,6 @@ export default function GlutathionePatchPage() {
       metaDescription={META_DESCRIPTION}
       heading="Best Glutathione Patch Providers"
       providers={providers}
-      offerBannerAfterIndex={null}
-      bestOverallHeading={null}
-      // The vial shot is an injection photo, so no flip on this format's page.
-      showTopPickVial={false}
       schema={{
         medicalCondition: 'Glutathione Patch Therapy',
         breadcrumbName: 'Glutathione Patch',
@@ -129,7 +125,7 @@ export default function GlutathionePatchPage() {
               actually runs per week. The online medical evaluation and shipping are already inside that figure.
             </GuideText>
 
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard vialFlip={false} />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="compounded">Compounded patches and the FDA</GuideHeading>
             <GuideText>
@@ -143,7 +139,7 @@ export default function GlutathionePatchPage() {
               prescriber's.
             </GuideText>
 
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard vialFlip={false} />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideList items={[
                 'Answer AgelessRx\'s online intake so a licensed provider can confirm the patch fits your goals and health history.',

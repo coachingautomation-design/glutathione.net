@@ -111,81 +111,36 @@
   letter-spacing: normal;
 }
 
-/* ------------------------------------------------------------------ bdo
-   Comparison layout used by every live landing page (components/hub): the
-   bestdebtoptions.com homepage structure — compact white hero, square
-   ranked cards, sticky sidebar, Merriweather headings — in glutathione.net's
-   blue-and-red palette. Scoped to `.bdo` so the v1 archive is untouched. */
-.bdo {
-  background: #ffffff;
-  color: #0a0a0a;
-  line-height: 1.5;
+/*
+ * His Health Journey design for every comparison page (`components/hj/*`).
+ * Lato body copy and Gilda Display headings, scoped to `HjPage`.
+ */
+@layer base {
+  :where(.hj),
+  :where(.hj) * {
+    font-family: var(--font-hj-sans), 'Gill Sans', Calibri, sans-serif;
+  }
+  :where(.hj) :is(h1, h2, h3),
+  :where(.hj) :is(h1, h2, h3) * {
+    font-family: var(--font-hj-display), Georgia, serif;
+    font-weight: 400;
+    color: inherit;
+    text-wrap: balance;
+  }
+  :where(.hj) :focus-visible {
+    outline: 3px solid #F5A40C;
+    outline-offset: 2px;
+  }
 }
-.bdo,
-.bdo * {
-  border-radius: 0 !important;
-}
-.bdo :is(h1, h2, h3, h4) {
-  font-family: var(--font-merriweather), var(--font-merriweather-ext), ui-serif, Georgia, serif;
-  font-weight: 700;
-  letter-spacing: normal;
-  color: #0a0a0a;
-}
-.bdo .bdo-container {
-  margin-inline: auto;
-  max-width: 1280px;
-  padding-inline: 1rem;
-}
-@media (min-width: 640px) {
-  .bdo .bdo-container { padding-inline: 1.5rem; }
-}
-@media (min-width: 1024px) {
-  .bdo .bdo-container { padding-inline: 2rem; }
-}
-.bdo .provider-card {
-  background-color: #ffffff;
-  border: 1px solid #d0d0d0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: all 0.2s;
-}
-.bdo .provider-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  border-color: rgba(30, 64, 175, 0.4);
-  transform: translateY(-1px);
-}
-.bdo .provider-card:active {
-  transform: scale(0.995);
-}
-.bdo .section-heading {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  font-weight: 700;
-  color: #0a0a0a;
-  border-bottom: 1px solid #d1d1d1;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-.bdo .prose-editorial {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: #1a1a1a;
-}
-.bdo .prose-editorial p { margin: 0 0 0.75rem; }
-.bdo .prose-editorial ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 0.75rem; }
-.bdo .prose-editorial ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 0.75rem; }
-.bdo .prose-editorial li { margin-bottom: 0.25rem; }
-.bdo .prose-editorial strong { font-weight: 600; color: #0a0a0a; }
-.bdo .prose-editorial a { color: #1e40af; font-weight: 500; }
-.bdo .prose-editorial a:hover { text-decoration: underline; }
-@media (prefers-reduced-motion: no-preference) {
-  .bdo .fade-in-up { animation: bdoFadeInUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) both; }
-  .bdo .stagger-1 { animation-delay: 60ms; }
-  .bdo .stagger-2 { animation-delay: 120ms; }
-  .bdo .stagger-3 { animation-delay: 180ms; }
-  .bdo .stagger-4 { animation-delay: 240ms; }
-  .bdo .stagger-5 { animation-delay: 300ms; }
-}
-@keyframes bdoFadeInUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+@layer components {
+  .hj-wrap { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8; }
+  .hj-card { @apply rounded-2xl bg-white shadow-hj; }
+  .hj-btn-gold { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-hj-gold px-4 py-2 text-center font-bold text-hj-navy no-underline shadow-hj transition-colors hover:bg-[#FFB52E]; }
+  .hj-btn-quiet { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-hj-navy/30 bg-white px-5 py-2 text-center font-bold text-hj-navy no-underline transition-colors hover:border-hj-navy; }
+  /* Stretches one link over its whole `relative` card; other controls need `relative z-10`. */
+  .hj-card-link::after { @apply absolute inset-0; content: ''; }
+  .hj-card:has(.hj-card-link:hover) .hj-card-link { background-color: #FFB52E; }
+  .hj .hj-sans, .hj .hj-sans * { font-family: var(--font-hj-sans), 'Gill Sans', Calibri, sans-serif; font-weight: 700; }
+  .hj .hj-display { font-family: var(--font-hj-display), Georgia, serif; }
+  .hj-h2 { @apply text-[1.7rem] leading-tight text-hj-navy sm:text-[2.2rem]; }
 }

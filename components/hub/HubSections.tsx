@@ -22,50 +22,43 @@ const DEFAULT_CRITERIA = [
 export function HubFooterBands({ criteria = DEFAULT_CRITERIA }: { criteria?: { title: string; body: string }[] }) {
   const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   return (
-    <div className="mt-16 border-t border-rule bg-white">
-      <section id="methodology" className="scroll-mt-20 border-b border-rule">
-        <div className="bdo-container py-10">
-          <h2 className="mb-4 text-xl text-black">How We Rank Providers</h2>
-          <div className="prose-editorial max-w-3xl">
-            <p>Our editors score every provider on Glutathione.net using the same criteria, then rank them by their combined score:</p>
-            <ul>
-              {criteria.map((c) => (
-                <li key={c.title}>
-                  <strong>{c.title}</strong> - {c.body}
-                </li>
-              ))}
-            </ul>
-            <p>
-              We use only figures a provider publishes on its own site; numbers we cannot verify are shown as “not
-              published”. These are editorial scores, not customer ratings, and rankings are never paid placement.
-            </p>
-            <p className="text-sm text-gray-700">
-              By the <strong>Glutathione.net Editorial Team</strong> (independent, non-clinical provider research) · Last
-              updated {lastUpdated}.{' '}
-              <SmartLink href="/about/" className="font-semibold">
-                About us →
-              </SmartLink>
-            </p>
-          </div>
+    <section id="methodology" className="scroll-mt-24">
+      <h2 className="hj-h2">How We Rank Providers</h2>
+      <p className="mt-4">Our editors score every provider on Glutathione.net using the same criteria, then rank them by their combined score:</p>
+      <ul className="mt-3 list-disc space-y-2 pl-5">
+        {criteria.map((c) => (
+          <li key={c.title}>
+            <strong>{c.title}</strong> - {c.body}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4">
+        We use only figures a provider publishes on its own site; numbers we cannot verify are shown as “not
+        published”. These are editorial scores, not customer ratings, and rankings are never paid placement. Lists show
+        at most five providers.
+      </p>
+      <p className="mt-4 text-[0.95rem] text-hj-slate">
+        By the <strong>Glutathione.net Editorial Team</strong> (independent, non-clinical provider research) · Last updated{' '}
+        {lastUpdated}.{' '}
+        <SmartLink href="/about/" className="font-bold underline">
+          About us →
+        </SmartLink>
+      </p>
+      <div className="mt-6 space-y-4 rounded-xl bg-hj-soft p-5 text-[0.92rem] leading-relaxed text-hj-slate">
+        <div>
+          <h3 className="hj-sans text-hj-navy">How We Make Money</h3>
+          <p className="mt-1">
+            {AFFILIATE_DISCLOSURE}{' '}
+            <SmartLink href="/advertising-disclosure/" className="underline">
+              Read our advertising disclosure.
+            </SmartLink>
+          </p>
         </div>
-      </section>
-      <section className="border-b border-rule bg-gray-50">
-        <div className="bdo-container space-y-5 py-6">
-          <div>
-            <h3 className="mb-2 text-sm text-black">How We Make Money</h3>
-            <p className="max-w-3xl text-xs leading-relaxed text-gray-700">
-              {AFFILIATE_DISCLOSURE}{' '}
-              <SmartLink href="/advertising-disclosure/" className="underline hover:text-black">
-                Read our advertising disclosure.
-              </SmartLink>
-            </p>
-          </div>
-          <div>
-            <h3 className="mb-2 text-sm text-black">Medical Disclaimer</h3>
-            <p className="max-w-3xl text-xs leading-relaxed text-gray-700">{MEDICAL_DISCLAIMER}</p>
-          </div>
+        <div>
+          <h3 className="hj-sans text-hj-navy">Medical Disclaimer</h3>
+          <p className="mt-1">{MEDICAL_DISCLAIMER}</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

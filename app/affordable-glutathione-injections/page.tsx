@@ -1,17 +1,17 @@
 import {
   GuideCallout,
   GuideCardLabel,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideLink,
   GuideList,
   GuideNote,
   GuideProsCons,
-  GuideTable,
+  GuideFacts,
   GuideText,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { factsFor, injectionProviders, sixMonthInjectionCost, usd } from '@/data/providers/glutathione-facts';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
 import { generateBaseMetadata } from '@/lib/seo-schema';
@@ -49,13 +49,10 @@ const sixMonthLabel = (slug: string) => {
 };
 
 const POSITIONING: Record<string, string> = {
-  lttl: sixMonthLabel('lttl') ?? '',
   embody: sixMonthLabel('embody') ?? '',
   system: sixMonthLabel('system') ?? '',
   agelessrx: sixMonthLabel('agelessrx') ?? '',
   readyrx: sixMonthLabel('readyrx') ?? '',
-  shed: '20% off month one, coaching included',
-  eden: '$95 first month, renewal not published',
   rugiet: sixMonthLabel('rugiet') ?? '',
 };
 
@@ -66,7 +63,7 @@ const FAQS = [
   },
   {
     q: 'Why rank by six-month cost instead of the first-month price?',
-    a: 'Because first-month discounts are where the prices in this category differ least and change most. System opens at $69 and LTTL at $89, but they renew at $133 and $119 a month. Six months at the published rates shows what a protocol actually costs once the introductory offer is gone.',
+    a: 'Because first-month discounts are where the prices in this category differ least and change most. System opens at $69, but renews at $133 a month. Six months at the published rates shows what a protocol actually costs once the introductory offer is gone.',
   },
   {
     q: 'How much does glutathione injection therapy cost per year?',
@@ -78,11 +75,11 @@ const FAQS = [
   },
   {
     q: 'Does insurance cover glutathione injections?',
-    a: 'Compounded glutathione is generally an out-of-pocket wellness treatment. ReadyRx, AgelessRx and Eden state that their plans are HSA/FSA eligible, which lets you pay with pre-tax money; check with your plan administrator.',
+    a: 'Compounded glutathione is generally an out-of-pocket wellness treatment. ReadyRx and AgelessRx state that their plans are HSA/FSA eligible, which lets you pay with pre-tax money; check with your plan administrator.',
   },
   {
     q: 'What makes a glutathione provider good value rather than just cheap?',
-    a: 'What sits inside the price. System includes injection supplies and a blood-test discount, Embody includes the telemed visit and 1–2 day shipping, LTTL includes a home injection kit and unlimited doctor consults, and Shed includes health coaching. A low price with none of that, or with no clinician review, is not a saving.',
+    a: 'What sits inside the price. System includes injection supplies and a blood-test discount, Embody includes the telemed visit and 1–2 day shipping, and Rugiet includes unlimited provider follow-ups. A low price with none of that, or with no clinician review, is not a saving.',
   },
 ];
 
@@ -102,7 +99,6 @@ export default function AffordableGlutathioneInjectionsPage() {
       heading="Affordable Glutathione Injections"
       providers={providers}
       topBadge="Best Value"
-      bestOverallHeading="Most Affordable Over Six Months"
       faqs={FAQS}
       faqHeading="Affordable Glutathione Injection FAQs"
       schema={{
@@ -131,13 +127,13 @@ export default function AffordableGlutathioneInjectionsPage() {
               published renewal rate, and rank on the total. It is simple arithmetic, but it is the number a
               first-month discount cannot hide.
             </GuideText>
-            <GuideTable
+            <GuideFacts
               headers={['Provider', 'First month', 'Then', 'Six months']}
               rows={bySixMonthCost.map((p) => {
                 const f = factsFor(p.slug);
                 return [
                   p.name,
-                  f.slug === 'shed' ? '20% off' : usd(f.injectionEntry),
+                  usd(f.injectionEntry),
                   f.injectionMonthly != null ? `${usd(f.injectionMonthly)}/month` : 'Not published',
                   usd(sixMonthInjectionCost(p.slug), 'Not published'),
                 ];
@@ -145,13 +141,13 @@ export default function AffordableGlutathioneInjectionsPage() {
             />
 
             <GuideCardLabel>Most affordable over six months</GuideCardLabel>
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="value">What you get for the money</GuideHeading>
             <GuideText>
               The cheapest total is not automatically the best value; it depends on what is inside the price.
             </GuideText>
-            <GuideTable
+            <GuideFacts
               headers={['Provider', 'Dose & supply', 'Included in the price']}
               rows={bySixMonthCost.map((p) => {
                 const f = factsFor(p.slug);
@@ -163,7 +159,7 @@ export default function AffordableGlutathioneInjectionsPage() {
             <GuideText>
               Two pricing models run through this market. Locked-in plans, like AgelessRx&apos;s and ReadyRx&apos;s
               $99/month injections, charge the same every month. Introductory offers, like Embody&apos;s $49 first
-              month (then $99), LTTL&apos;s $89 (then $119) and System&apos;s $69 (then $133), are cheaper to start and
+              month (then $99), System&apos;s $69 (then $133), are cheaper to start and
               dearer to keep.
             </GuideText>
             <GuideNote title="Where the lines cross">
@@ -198,7 +194,7 @@ export default function AffordableGlutathioneInjectionsPage() {
             <GuideList
               items={[
                 { title: 'Pick the plan for the length you expect', body: 'Flat rates for a protocol, first-month offers for a trial.' },
-                { title: 'Use pre-tax money where you can', body: 'ReadyRx, AgelessRx and Eden state their plans are HSA/FSA eligible.' },
+                { title: 'Use pre-tax money where you can', body: 'ReadyRx and AgelessRx state their plans are HSA/FSA eligible.' },
                 { title: 'Diarise the renewal', body: 'Set a reminder a few days before an introductory month ends, so the step-up is a decision, not a surprise.' },
               ]}
             />

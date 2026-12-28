@@ -1,14 +1,14 @@
 import {
   AuthorityLink,
   GuideCallout,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideList,
-  GuideTable,
+  GuideFacts,
   GuideText,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { glutathioneProviders } from '@/data/providers/glutathione';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
 import { generateBaseMetadata } from '@/lib/seo-schema';
@@ -45,9 +45,6 @@ export async function generateMetadata() {
 const POSITIONING: Record<string, string> = {
   system: '$69 first month, pause or cancel anytime',
   agelessrx: '$99/mo locked in, three formats',
-  shed: '20% off month one, coaching included',
-  eden: 'From $95, FSA/HSA eligible',
-  lttl: '$89 first month, injection kit included',
   embody: '$49 first month, then $99',
   readyrx: '$99/mo, locked in forever',
   rugiet: '$149/mo, unlimited follow-ups included',
@@ -68,7 +65,7 @@ const PROGRAMME_TYPES = [
   {
     name: 'Subcutaneous injection',
     body: 'A small self-administered injection that bypasses the digestive tract entirely. It is the highest-bioavailability route available for at-home use and the format most of these programmes are built around.',
-    onPage: 'The default format at System, Shed, Eden, LTTL and Embody, and one of the three AgelessRx offers.',
+    onPage: 'The default format at System, ReadyRx, Embody and Rugiet, and one of the three AgelessRx offers.',
   },
   {
     name: 'Needle-free formats',
@@ -88,12 +85,12 @@ const PROGRAMME_TYPES = [
   {
     name: 'Low-cost entry',
     body: 'A discounted or low first month to get started, then the standard rate. Useful for trying a provider — the figure to compare across the page is still the ongoing monthly price.',
-    onPage: 'Embody opens at $49 for the first month (then $99), the lowest entry price here; System opens at $69 (then $133); Shed opens with 20% off.',
+    onPage: 'Embody opens at $49 for the first month (then $99), the lowest entry price here; System opens at $69 (then $133).',
   },
   {
     name: 'Coaching and support bundles',
     body: 'Health coaching or 24/7 clinical messaging folded into the plan rather than sold separately. Worth checking whether it is a real service or a chatbot before it factors into the price you accept.',
-    onPage: 'Shed includes health coaching in the base plan; Eden includes no-cost follow-up consultations and 24/7 support.',
+    onPage: 'Rugiet includes unlimited provider follow-ups in its monthly price.',
   },
 ];
 
@@ -170,7 +167,7 @@ export default function GlutathioneHomePage() {
       options={{
         heading: 'Which Glutathione Programme Is Right for Me?',
         intro:
-          'Every provider on this page dispenses the same molecule. What differs is the route it takes into you, how much clinical work sits inside the price, and — in one case — whether the provider ships to your state at all. Those three questions narrow six providers to two fairly quickly. Whether glutathione is appropriate for you is a question for a licensed clinician who has your full medical history.',
+          'Every provider on this page dispenses the same molecule. What differs is the route it takes into you, how much clinical work sits inside the price, and whether the provider serves your state. Those three questions narrow five providers to two fairly quickly. Whether glutathione is appropriate for you is a question for a licensed clinician who has your full medical history.',
         items: PROGRAMME_TYPES,
         callout: {
           heading: 'What glutathione therapy is not',
@@ -212,12 +209,12 @@ export default function GlutathioneHomePage() {
               reaches your bloodstream — which is why almost every clinician-supervised programme uses a route that
               bypasses it. Liposomal formulations improve on standard oral considerably; injection improves on both.
             </GuideText>
-            <GuideTable
+            <GuideFacts
               headers={['Method', 'Bioavailability', 'At home?', 'What to know']}
               rows={FORMAT_TABLE.map((row) => [row.method, row.bioavailability, row.home, row.note])}
             />
 
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="what-separates">What separates a good programme from a cheap one</GuideHeading>
             <GuideText>
@@ -227,27 +224,26 @@ export default function GlutathioneHomePage() {
                 'A licensed clinician reviews your intake, and is reachable again when a dose needs changing.',
                 'The compounding pharmacy is named and state-licensed.',
                 'The consultation and shipping sit inside the published monthly price rather than arriving at checkout.',
-                'State availability is stated up front — one provider here excludes five states outright.',
+                'State availability is stated up front.',
               ]}
             />
 
             <GuideHeading id="cost">What glutathione therapy costs online</GuideHeading>
             <GuideText>
-              First-month prices on this page run from $49 to $99, and ongoing monthly costs sit between $99 and $133
+              First-month prices on this page run from $49 to $149, and ongoing monthly costs sit between $99 and $149
               for the injection plans that publish one. Embody has the lowest entry at $49 for the first month during
-              its pre-Black Friday sale, then $99/month. System opens at $69, rising to $133/month. LTTL charges $89 for
-              the first month, then $119/month, with plans from $79/month and a home injection kit included. AgelessRx
-              and ReadyRx both lock their injection at $99/month, so the price does not rise after month one. Eden opens
-              at $95 for the first month with free expedited shipping and FSA/HSA eligibility, though it does not
-              publish its renewal price.
+              its pre-Black Friday sale, then $99/month. System opens at $69, rising to $133/month. Rugiet charges a flat
+              $149/month. AgelessRx
+              and ReadyRx both lock their injection at $99/month, so the price does not rise after month one. Rugiet&apos;s
+              $149 includes the consultation, medication and unlimited follow-ups.
             </GuideText>
             <GuideText>
               Check the price you will pay from month two, not just the opening offer: System&apos;s $69 becomes
-              $133/month, LTTL&apos;s $89 becomes $119/month and Embody&apos;s $49 becomes $99/month, while AgelessRx
+              $133/month, Embody&apos;s $49 becomes $99/month, while AgelessRx
               and ReadyRx keep the injection at $99/month.
             </GuideText>
 
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="compounded">Compounded glutathione and the FDA</GuideHeading>
             <GuideText>
@@ -272,9 +268,7 @@ export default function GlutathioneHomePage() {
               200mg–2,000mg dosing and free 1–2 day shipping.
             </GuideText>
             <GuideText>
-              Below those, Shed opens at 20% off the first month with health
-              coaching in the base plan, Eden starts at $95 with free expedited shipping and FSA/HSA eligibility, and LTTL charges $89 for the
-              first month with a home injection kit and unlimited doctor consults.
+              Rugiet completes the list at $149/month, with the consultation, medication and unlimited follow-ups included.
             </GuideText>
 
             <GuideHeading id="getting-started">How to get started</GuideHeading>

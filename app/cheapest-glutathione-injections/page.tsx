@@ -2,17 +2,17 @@ import {
   AuthorityLink,
   GuideCallout,
   GuideCardLabel,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideLink,
   GuideList,
   GuideNote,
-  GuideTable,
+  GuideFacts,
   GuideText,
   GuideTiers,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { factsFor, injectionProviders, usd } from '@/data/providers/glutathione-facts';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
 import { generateBaseMetadata } from '@/lib/seo-schema';
@@ -29,7 +29,7 @@ const VERTICAL_SLUG = 'glutathione-injections-cheapest';
 const CANONICAL = '/cheapest-glutathione-injections/';
 const META_TITLE = 'Cheapest Glutathione Injections Online (2026): From $49';
 const META_DESCRIPTION =
-  'The cheapest glutathione injections online, sorted by the lowest published first-month price. Compare $49, $69 and $89 offers, what they renew at, and what is included.';
+  'The cheapest glutathione injections online, sorted by the lowest published first-month price. Compare $49, $69 and $99 offers, what they renew at, and what is included.';
 
 export async function generateMetadata() {
   return generateBaseMetadata({ title: META_TITLE, description: META_DESCRIPTION, canonical: CANONICAL });
@@ -48,21 +48,18 @@ const POSITIONING: Record<string, string> = {
   system: '$69 first month, then $133',
   readyrx: '$99/mo, locked in forever',
   agelessrx: '$99/mo, never increases',
-  lttl: '$89 first month, then $119',
-  eden: '$95 first month, FSA/HSA eligible',
   embody: '$49 first month, then $99',
-  shed: '20% off the first month',
   rugiet: '$149/mo, follow-ups included',
 };
 
 const FAQS = [
   {
     q: 'What are the cheapest glutathione injections online?',
-    a: 'The lowest published first-month price for injectable glutathione on this page is $49 from Embody during its pre-Black Friday sale (then $99/month). System follows at $69 (a 2,000mg monthly supply, then $133/month), then LTTL at $89 (then $119/month).',
+    a: 'The lowest published first-month price for injectable glutathione on this page is $49 from Embody during its pre-Black Friday sale (then $99/month). System follows at $69 (a 2,000mg monthly supply, then $133/month).',
   },
   {
     q: 'Which glutathione injection stays cheapest after the first month?',
-    a: 'AgelessRx and ReadyRx, both at $99/month locked in, so the price does not rise after month one. Embody also renews at $99/month after its $49 first month, while LTTL renews at $119/month and System at $133/month.',
+    a: 'AgelessRx and ReadyRx, both at $99/month locked in, so the price does not rise after month one. Embody also renews at $99/month after its $49 first month, while Rugiet charges $149/month and System at $133/month.',
   },
   {
     q: 'Is a $69 first month a good deal?',
@@ -74,7 +71,7 @@ const FAQS = [
   },
   {
     q: 'Can I use HSA or FSA funds for glutathione injections?',
-    a: 'ReadyRx, AgelessRx and Eden all state that their plans are HSA/FSA eligible. Check eligibility with your plan administrator before you pay.',
+    a: 'ReadyRx and AgelessRx both state that their plans are HSA/FSA eligible. Check eligibility with your plan administrator before you pay.',
   },
   {
     q: 'Why not buy glutathione vials from a cheaper website?',
@@ -98,7 +95,6 @@ export default function CheapestGlutathioneInjectionsPage() {
       heading="Cheapest Glutathione Injections"
       providers={providers}
       topBadge="Lowest Price"
-      bestOverallHeading="Lowest Entry Price"
       faqs={FAQS}
       faqHeading="Cheap Glutathione Injection FAQs"
       schema={{
@@ -126,23 +122,22 @@ export default function CheapestGlutathioneInjectionsPage() {
               The prices below are the ones each provider publishes for its injectable glutathione, in the same order as
               the ranked list above. Every one routes your intake through a licensed clinician before anything ships.
             </GuideText>
-            <GuideTable
+            <GuideFacts
               headers={['Provider', 'First month', 'After that', 'Included']}
               rows={byEntryPrice.map((p) => {
                 const f = factsFor(p.slug);
                 const after = f.injectionMonthly != null ? `${usd(f.injectionMonthly)}/month` : 'Not published';
-                return [p.name, f.slug === 'shed' ? '20% off' : usd(f.injectionEntry), after, f.included];
+                return [p.name, usd(f.injectionEntry), after, f.included];
               })}
-              minWidth="44rem"
             />
 
             <GuideCardLabel>Lowest entry price</GuideCardLabel>
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="first-vs-ongoing">First-month price vs. what you keep paying</GuideHeading>
             <GuideText>
               Most low prices in this category are introductory. Embody&apos;s $49 first month renews at $99/month,
-              LTTL&apos;s $89 at $119/month, and System&apos;s $69 at $133/month, the highest ongoing rate on the page.
+              and System&apos;s $69 at $133/month, the highest ongoing rate on the page.
               AgelessRx and ReadyRx are the exceptions: their injections are locked in at $99/month from the start.
             </GuideText>
             <GuideNote title="The quick rule">
@@ -155,7 +150,7 @@ export default function CheapestGlutathioneInjectionsPage() {
             <GuideTiers
               items={[
                 { title: 'Under $70 to start', figure: '$49–$69 first month', body: 'Embody and System. Check the renewal: Embody rises to $99/month, System to $133.' },
-                { title: '$89–$95 to start', figure: '$89–$95 first month', body: 'LTTL at $89 (then $119/month, plans from $79) and Eden at $95 (renewal not published).' },
+                { title: 'Flat $149', figure: '$149 a month', body: 'Rugiet, with the consultation, medication and unlimited follow-ups included.' },
                 { title: 'Locked in at $99', figure: '$99/month from day one', body: 'AgelessRx and ReadyRx: the injection price never rises after the first month.' },
               ]}
             />
@@ -163,8 +158,8 @@ export default function CheapestGlutathioneInjectionsPage() {
             <GuideHeading id="save">Ways to pay less</GuideHeading>
             <GuideList
               items={[
-                { title: 'Use pre-tax money', body: 'ReadyRx, AgelessRx and Eden state their plans are HSA/FSA eligible.' },
-                { title: 'Take the first-month offer, then reassess', body: 'Embody, System and LTTL all discount month one; set a reminder before the renewal date.' },
+                { title: 'Use pre-tax money', body: 'ReadyRx and AgelessRx state their plans are HSA/FSA eligible.' },
+                { title: 'Take the first-month offer, then reassess', body: 'Embody and System both discount month one; set a reminder before the renewal date.' },
                 { title: 'Count what is included', body: 'System includes injection supplies and 20% off a Rythm blood test; several others include free 1–2 day shipping.' },
               ]}
             />

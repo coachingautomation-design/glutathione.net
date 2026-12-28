@@ -1,16 +1,16 @@
 import {
   GuideCallout,
   GuideCardLabel,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideLink,
   GuideList,
   GuideNote,
-  GuideTable,
+  GuideFacts,
   GuideText,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { scoreWording } from '@/components/hub/theme';
 import { factsFor, injectionProviders } from '@/data/providers/glutathione-facts';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
@@ -47,18 +47,6 @@ const REASONS: Record<string, { standout: string; tradeOff: string }> = {
   readyrx: {
     standout: '2,000mg injection at $99/month, locked in forever',
     tradeOff: 'Black Friday pricing; confirm before you order',
-  },
-  shed: {
-    standout: 'Five-minute signup, same-day shipping, coaching included',
-    tradeOff: 'Plan price not published before signup',
-  },
-  eden: {
-    standout: '$95 first month, free expedited shipping, FSA/HSA eligible',
-    tradeOff: 'Renewal price not published',
-  },
-  lttl: {
-    standout: '$89 first month, home injection kit, unlimited doctor consults',
-    tradeOff: 'Renews at $119/month',
   },
   embody: {
     standout: '$49 first month, then $99, with 200–2,000mg dosing',
@@ -113,7 +101,6 @@ export default function TopRankedGlutathioneInjectionsPage() {
       heading="Top Ranked Glutathione Injections"
       providers={providers}
       topBadge="Top Ranked"
-      bestOverallHeading="Highest Ranked Provider"
       faqs={FAQS}
       faqHeading="Glutathione Ranking FAQs"
       schema={{
@@ -137,7 +124,7 @@ export default function TopRankedGlutathioneInjectionsPage() {
             />
 
             <GuideHeading id="scores">The scores, provider by provider</GuideHeading>
-            <GuideTable
+            <GuideFacts
               headers={['Provider', 'Score', 'Standout', 'Trade-off']}
               rows={ranked.map((p, i) => [
                 `${i + 1}. ${p.name}`,
@@ -145,7 +132,6 @@ export default function TopRankedGlutathioneInjectionsPage() {
                 REASONS[p.slug]?.standout ?? '',
                 REASONS[p.slug]?.tradeOff ?? factsFor(p.slug).watchOut,
               ])}
-              minWidth="44rem"
             />
 
             <GuideHeading id="criteria">The four criteria</GuideHeading>
@@ -159,7 +145,7 @@ export default function TopRankedGlutathioneInjectionsPage() {
             />
 
             <GuideCardLabel>Highest ranked</GuideCardLabel>
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="top-three">What separates the top three</GuideHeading>
             <GuideText>
@@ -172,12 +158,9 @@ export default function TopRankedGlutathioneInjectionsPage() {
 
             <GuideHeading id="rest">The rest of the list</GuideHeading>
             <GuideText>
-              Shed, Eden, LTTL and Embody score in the mid-9s. Shed is the fastest to start, with a five-minute signup and
-              same-day shipping, but does not publish its plan price before signup. Eden opens at $95 with free
-              expedited shipping and FSA/HSA eligibility, but likewise leaves its renewal price unpublished. LTTL
-              charges $89 for the first month with a home injection kit and unlimited doctor consults, then $119/month.
-              Embody closes the list with the lowest first month on the page, $49, then $99/month with personalised
-              dosing.
+              Embody and Rugiet complete the list. Embody has the lowest first month on the page, $49, then $99/month with
+              personalised dosing. Rugiet is a flat $149/month with the consultation, medication and unlimited follow-ups
+              included.
             </GuideText>
             <GuideNote title="Ranking by price instead?">
               See the <GuideLink href="/cheapest-glutathione-injections/">cheapest glutathione injections</GuideLink> for
