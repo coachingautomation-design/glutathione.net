@@ -9,9 +9,9 @@
 /** Headings, links, table header, sidebar accents. */
 export const HUB_HEADING = '#1e40af';
 /** Score tile on the rating box. */
-export const HUB_SCORE = '#1e40af';
+export const HUB_SCORE = '#00283E';
 /** Every call to action: blue, AA against white text. */
-export const HUB_CTA = '#2563eb';
+export const HUB_CTA = '#00283E';
 /** Score wording / small accent text. */
 export const HUB_ACCENT = '#1d4ed8';
 /** Featured-pick banner gradient: light blue, carries dark text. */

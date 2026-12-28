@@ -19,7 +19,7 @@ export const GLUTATHIONE_FAQS = [
   },
   {
     q: 'What does glutathione therapy cost?',
-    a: 'Embody has the lowest first month in this comparison at $49 during its pre-Black Friday sale, then $99/month. System starts at $69, rising to $133/month. AgelessRx and ReadyRx both lock their injection at $99/month. LTTL charges $89 for the first month, then $119/month, with plans from $79/month. Eden starts at $95 for the first month with free expedited shipping, and Shed opens with 20% off the first month. Ongoing monthly costs for the injection plans that publish one run $99–$133.',
+    a: 'Embody has the lowest first month in this comparison at $49 during its pre-Black Friday sale, then $99/month. System starts at $69, rising to $133/month. AgelessRx and ReadyRx both lock their injection at $99/month. Rugiet is a flat $149/month with follow-ups included. Ongoing monthly costs for the injection plans that publish one run $99–$149.',
   },
   {
     q: 'Is compounded glutathione FDA-approved?',

@@ -1,7 +1,8 @@
-import { Fragment, type ReactNode } from 'react';
-import SmartLink from '@/components/SmartLink';
+import type { ReactNode } from 'react';
 import { PageEvent } from '@/components/tracking/PageEvent';
 import type { EdHubProvider } from '@/components/ed/types';
+import { HjBody, HjFaqs, HjLinks, HjListing, HjPage, HjSection } from '@/components/hj/HjPage';
+import { cardFromEd } from '@/components/hj/adapters';
 import {
   generateMedicalWebPageSchema,
   generateItemListSchema,
@@ -9,30 +10,20 @@ import {
   generateFAQSchema,
   SITE_CONFIG,
 } from '@/lib/seo-schema';
-import { HubHero } from './HubHero';
-import { HubProviderRow, HubOfferBanner } from './HubProviderRow';
-import { HubRankedList } from './HubRankedList';
-import { HubFaqList } from './HubFaqList';
-import { HubStickyCta } from './HubStickyCta';
 import { HubFooterBands } from './HubSections';
-import { HubComparisonTable } from './HubSidebar';
+import { HubStickyCta } from './HubStickyCta';
 
 /**
- * The landing-page template, laid out like the bestdebtoptions.com homepage in
- * glutathione.net's blue-and-red palette. Pages supply copy and a roster, never
- * layout:
+ * The landing-page template, in the His Health Journey comparison design
+ * (`components/hj`). Pages supply copy and a roster, never layout:
  *
- *   1. Compact white hero (H1, intro, updated date, advertiser disclosure)
- *   2. Full-width ranked cards with an interstitial featured-pick banner (no sidebar)
- *   3. Side-by-side comparison table
- *   4. Optional "which option is right for me" section
- *   5. The long-form guide
- *   6. FAQs
- *   7. "How we rank" + "How we make money" + medical disclaimer bands
+ *   1. Disclosure strip and photo hero (H1, intro, updated date)
+ *   2. Top three, then up to five ranked cards; a card is one affiliate link
+ *   3. "Which option is right for me", the guide, reviews and FAQs
+ *   4. "How we rank", "How we make money" and the medical disclaimer
  *
- * The previous EdHubPage template is frozen under app/v1 for the -v1 URLs.
- * `bestOverallHeading` and `closing` are accepted for compatibility but this
- * layout has no restated #1 block or closing band.
+ * No comparison table anywhere under the cards. The previous EdHubPage template
+ * is frozen under app/v1 for the -v1 URLs.
  */
 
 export type HubPageProps = {
@@ -47,16 +38,8 @@ export type HubPageProps = {
 
   /** Already ordered; rank is the position in this array. */
   providers: EdHubProvider[];
-  /** Index after which the interstitial offer banner renders. `null` hides it. */
-  offerBannerAfterIndex?: number | null;
-  /** Heading for the restated #1 block. `null` hides it. */
-  bestOverallHeading?: string | null;
   /** Badge on the #1 card and flashcard, e.g. "Lowest Price". */
   topBadge?: string;
-  /** Rows shown before "Explore More Providers". `null` shows every row. */
-  initialVisibleCount?: number | null;
-  /** #1 card's hover flip to the injection-vial photo. Off for nasal spray and patch pages. */
-  showTopPickVial?: boolean;
 
   /** "Which option is right for me?" cards. */
   options?: {
@@ -76,8 +59,6 @@ export type HubPageProps = {
   faqs: { q: string; a: string }[];
   faqHeading?: string;
 
-  /** Closing band. */
-  closing?: { heading: string; body: string; href: string; label: string };
 
   schema?: {
     medicalCondition?: string;
@@ -106,9 +87,7 @@ export function HubPage({
   metaDescription,
   heading,
   providers,
-  offerBannerAfterIndex = 1,
   topBadge = 'Best Overall',
-  initialVisibleCount = 7,
   options,
   guide,
   faqs,
@@ -118,13 +97,8 @@ export function HubPage({
   const h1 = heading ?? metaTitle;
   const topPick = providers[0];
   const url = `${SITE_CONFIG.domain}${canonical}`;
-
-  const rows = providers.map((provider, index) => (
-    <Fragment key={provider.slug}>
-      <HubProviderRow provider={provider} vertical={vertical} topBadge={topBadge} index={index} />
-      {index === offerBannerAfterIndex && providers.length > 3 && <HubOfferBanner provider={topPick} vertical={vertical} />}
-    </Fragment>
-  ));
+  const cards = providers.map(cardFromEd);
+  const updated = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
   const schemas = [
     generateMedicalWebPageSchema({ name: metaTitle, description: metaDescription, url, medicalCondition: schema?.medicalCondition }),
@@ -144,105 +118,70 @@ export function HubPage({
   const moreGuides = (guide?.moreGuides ?? HUB_PAGES).filter((link) => link.href !== canonical);
 
   return (
-    <div className="bdo">
+    <HjPage>
       <PageEvent eventName="vertical_page_viewed" payload={{ vertical }} />
 
-      {/* 1. Hero */}
-      <HubHero title={h1} description={metaDescription} />
-
-      {/* 2-6. Main column, full width (no sidebar) */}
-      <div className="bdo-container pb-8 pt-5 sm:pb-10 sm:pt-6">
-        <div>
-          <div className="w-full min-w-0">
-            <section id="rankings" aria-label="Ranked providers" className="scroll-mt-20">
-              {initialVisibleCount === null ? (
-                <div className="space-y-3">{rows}</div>
-              ) : (
-                <HubRankedList initialVisibleCount={initialVisibleCount}>{rows}</HubRankedList>
-              )}
-            </section>
-
-            <div className="mt-12 space-y-12">
-              {providers.length > 1 && <HubComparisonTable providers={providers} vertical={vertical} />}
-
-              {options && (
-                <section id="options" className="scroll-mt-20">
-                  <h2 className="section-heading">{options.heading}</h2>
-                  <div className="prose-editorial">
-                    <p>{options.intro}</p>
-                    <div className="mt-4 space-y-5">
-                      {options.items.map((item) => (
-                        <div key={item.name}>
-                          <h3 className="mb-1 text-base text-black">{item.name}</h3>
-                          <p>{item.body}</p>
-                          {item.onPage && (
-                            <p className="text-sm text-gray-700">
-                              <strong>On this page:</strong> {item.onPage}
-                            </p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                    {options.callout && (
-                      <div className="mt-6 border-l-4 border-brand bg-blue-50 p-4">
-                        <h3 className="mb-1 text-base text-black">{options.callout.heading}</h3>
-                        <p className="mb-0">{options.callout.body}</p>
-                      </div>
-                    )}
-                  </div>
-                </section>
-              )}
-
-              {guide && (
-                <section id="education" className="scroll-mt-20">
-                  <h2 className="section-heading">{guide.heading}</h2>
-                  {guide.children}
-
-                  {reviews.length > 0 && (
-                    <div className="prose-editorial mt-8">
-                      <h3 className="mb-2 text-base text-black">Provider Reviews</h3>
-                      <ul>
-                        {reviews.map((p) => (
-                          <li key={p.slug}>
-                            <SmartLink href={p.reviewPath!}>{p.name} Review</SmartLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {moreGuides.length > 0 && (
-                    <div className="prose-editorial mt-8">
-                      <h3 className="mb-2 text-base text-black">Keep Reading</h3>
-                      <ul>
-                        {moreGuides.map((link) => (
-                          <li key={link.href}>
-                            <SmartLink href={link.href}>{link.label}</SmartLink>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </section>
-              )}
-
-              {faqs.length > 0 && (
-                <section id="faq" className="scroll-mt-20">
-                  <h2 className="section-heading">{faqHeading}</h2>
-                  <HubFaqList items={faqs} />
-                </section>
-              )}
-            </div>
-          </div>
-        </div>
+      <div id="hero-section">
+        <HjListing
+          title={h1}
+          intro={metaDescription}
+          updated={updated}
+          image="/images/hub/peptides.webp"
+          crumbs={canonical === '/' ? undefined : [{ name: 'Home', url: '/' }, { name: schema?.breadcrumbName ?? h1, url: canonical }]}
+          vertical={vertical}
+          cards={cards}
+          topBadge={topBadge}
+          visible={null}
+          listId="rankings"
+          criteria={['Published price and plan terms', 'Licensed clinician oversight', 'Formats, dosing and access']}
+          guides={{ title: 'More guides', links: moreGuides }}
+        />
       </div>
 
-      {/* 7. Methodology and disclosures */}
-      <HubFooterBands />
+      <HjBody>
+        {options && (
+          <HjSection id="options" title={options.heading}>
+            <p className="mt-4">{options.intro}</p>
+            <div className="mt-6 space-y-6">
+              {options.items.map((item) => (
+                <div key={item.name}>
+                  <h3 className="text-[1.45rem] leading-snug text-hj-navy">{item.name}</h3>
+                  <p className="mt-2">{item.body}</p>
+                  {item.onPage && (
+                    <p className="mt-2 text-[0.98rem] text-hj-slate">
+                      <strong>On this page:</strong> {item.onPage}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+            {options.callout && (
+              <div className="mt-6 rounded-xl bg-hj-goldSoft p-5">
+                <h3 className="hj-sans text-hj-navy">{options.callout.heading}</h3>
+                <p className="mt-2">{options.callout.body}</p>
+              </div>
+            )}
+          </HjSection>
+        )}
+
+        {guide && (
+          <HjSection id="education" title={guide.heading}>
+            <div className="mt-4">{guide.children}</div>
+          </HjSection>
+        )}
+
+        <HjFaqs items={faqs} title={faqHeading} />
+        <HjLinks
+          title="Provider Reviews"
+          links={reviews.map((p) => ({ href: p.reviewPath!, label: `${p.name} Review` }))}
+        />
+        <HjLinks title="Keep Reading" links={moreGuides} />
+        <HubFooterBands />
+      </HjBody>
 
       {topPick && <HubStickyCta provider={topPick} vertical={vertical} />}
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
-    </div>
+    </HjPage>
   );
 }

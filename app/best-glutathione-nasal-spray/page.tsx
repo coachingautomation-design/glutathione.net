@@ -1,6 +1,7 @@
 import {
   AuthorityLink,
   GuideCallout,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideLink,
@@ -8,7 +9,6 @@ import {
   GuideText,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { glutathioneNasalSprayProviders } from '@/data/providers/glutathione-nasal-spray';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
 import { generateBaseMetadata } from '@/lib/seo-schema';
@@ -54,10 +54,6 @@ export default function GlutathioneNasalSprayPage() {
       metaDescription={META_DESCRIPTION}
       heading="Best Glutathione Nasal Spray"
       providers={providers}
-      offerBannerAfterIndex={null}
-      bestOverallHeading={null}
-      // The vial shot is an injection photo, so no flip on this format's page.
-      showTopPickVial={false}
       schema={{
         medicalCondition: 'Glutathione Nasal Spray Therapy',
         breadcrumbName: 'Glutathione Nasal Spray',
@@ -135,7 +131,7 @@ export default function GlutathioneNasalSprayPage() {
               figure alone. The online medical evaluation and shipping are already inside every number here.
             </GuideText>
 
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard vialFlip={false} />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="compounded">Compounded nasal sprays and the FDA</GuideHeading>
             <GuideText>
@@ -148,7 +144,7 @@ export default function GlutathioneNasalSprayPage() {
               worth confirming, not just the clinician's.
             </GuideText>
 
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard vialFlip={false} />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideList items={[
                 'Answer AgelessRx\'s online intake — it\'s built around goals like focus and energy, not just a generic health history form.',

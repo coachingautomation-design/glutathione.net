@@ -18,6 +18,18 @@ const config: Config = {
         // variables in app/globals.css.
         // Comparison layout (components/hub): bestdebtoptions.com's structure in
         // glutathione.net's blue palette (brand + blue calls to action).
+        hj: {
+          ink: '#00253D',
+          navy: '#00283E',
+          soft: '#EAF3F9',
+          steel: '#3B6784',
+          slate: '#4A5C69',
+          mist: '#F5F9FD',
+          line: '#D5E2EC',
+          gold: '#F5A40C',
+          goldSoft: '#FFF4DD',
+          goldInk: '#6B4600',
+        },
         brand: {
           DEFAULT: '#1e40af',
           dark: '#1e3a8a',
@@ -115,6 +127,8 @@ const config: Config = {
         'full': '9999px',
       },
       boxShadow: {
+        'hj': '0 1px 2px rgb(0 40 62 / .05), 0 10px 30px -12px rgb(0 40 62 / .18)',
+        'hj-lift': '0 2px 4px rgb(0 40 62 / .06), 0 22px 44px -16px rgb(0 40 62 / .32)',
         'xs': '0 1px 2px 0 rgb(0 0 0 / 0.03)',
         'sm': '0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06)',
         'DEFAULT': '0 2px 4px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08)',

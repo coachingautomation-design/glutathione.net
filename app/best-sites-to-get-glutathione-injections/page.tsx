@@ -2,17 +2,17 @@ import {
   AuthorityLink,
   GuideCallout,
   GuideCardLabel,
+  GuideCard,
   GuideContents,
   GuideHeading,
   GuideLink,
   GuideList,
   GuideProsCons,
   GuideSteps,
-  GuideTable,
+  GuideFacts,
   GuideText,
 } from '@/components/hub/HubGuide';
 import { HubPage } from '@/components/hub/HubPage';
-import { HubProviderRow } from '@/components/hub/HubProviderRow';
 import { factsFor, injectionProviders } from '@/data/providers/glutathione-facts';
 import { hubProvidersFromProviders } from '@/data/providers/hub-cards';
 import { generateBaseMetadata } from '@/lib/seo-schema';
@@ -38,9 +38,6 @@ const POSITIONING: Record<string, string> = {
   system: 'Best overall site, from $69',
   agelessrx: 'Best for format choice',
   readyrx: 'Best locked-in price, $99/mo',
-  shed: 'Fastest signup and shipping',
-  eden: 'Best for FSA/HSA payment',
-  lttl: 'Most support included',
   embody: 'Lowest first month, $49',
   rugiet: 'Best all-inclusive price, $149/mo',
 };
@@ -64,7 +61,7 @@ const FAQS = [
   },
   {
     q: 'Which sites ship glutathione injections fastest?',
-    a: 'Shed ships the same day on approved orders. ReadyRx, Embody and LTTL publish free 1–2 day shipping, Eden offers free expedited shipping, and System ships on 2-day temperature-controlled delivery.',
+    a: 'ReadyRx and Embody publish free 1–2 day shipping, and System ships on 2-day temperature-controlled delivery.',
   },
   {
     q: 'Do these sites ship to every state?',
@@ -88,7 +85,6 @@ export default function BestSitesToGetGlutathioneInjectionsPage() {
       heading="Best Sites to Get Glutathione Injections"
       providers={providers}
       topBadge="Best Site"
-      bestOverallHeading="Best Site Overall"
       faqs={FAQS}
       faqHeading="Where to Get Glutathione Injections: FAQs"
       schema={{
@@ -122,17 +118,16 @@ export default function BestSitesToGetGlutathioneInjectionsPage() {
             />
 
             <GuideHeading id="site-by-site">The best sites, side by side</GuideHeading>
-            <GuideTable
+            <GuideFacts
               headers={['Site', 'Formats', 'Price to start', 'Check before you buy']}
               rows={injectionProviders.map((p) => {
                 const f = factsFor(p.slug);
                 return [p.name, f.formats.join(', '), f.entryLabel, f.watchOut];
               })}
-              minWidth="44rem"
             />
 
             <GuideCardLabel>Best site overall</GuideCardLabel>
-            <HubProviderRow provider={providers[0]} vertical={VERTICAL_SLUG} guideCard />
+            <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
 
             <GuideHeading id="vet">How to vet a glutathione site</GuideHeading>
             <GuideProsCons

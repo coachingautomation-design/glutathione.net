@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react';
 import SmartLink from '@/components/SmartLink';
+import type { EdHubProvider } from '@/components/ed/types';
+import { HjFacts } from '@/components/hj/HjPage';
+import { HjProviderCard } from '@/components/hj/HjProviderCard';
+import { cardFromEd } from '@/components/hj/adapters';
 
 /**
  * Building blocks for the long-form guide on a hub page, in the
@@ -14,7 +18,7 @@ export function GuideContents({ items }: { items: { href: string; label: string 
   if (items.length === 0) return null;
   return (
     <nav aria-label="Guide contents" className="mb-8 border border-rule bg-white p-4">
-      <p className="font-merri text-base font-bold text-black">What is on this page</p>
+      <p className="hj-display text-base font-bold text-black">What is on this page</p>
       <ol className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {items.map((item, i) => (
           <li key={item.href} className="flex items-start gap-2 text-sm leading-snug">
@@ -146,38 +150,20 @@ export function GuideProsCons({
   );
 }
 
-/**
- * Comparison table. The first cell of each row renders as a row header, so the
- * table stays navigable when it scrolls sideways on a phone.
- */
-export function GuideTable({ headers, rows, minWidth = '40rem' }: { headers: string[]; rows: string[][]; minWidth?: string }) {
+/** Row-and-column facts written out as a list. Guides carry no comparison tables. */
+export function GuideFacts({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <div className="mb-6 overflow-x-auto border border-rule bg-white">
-      <table className="w-full border-collapse text-left text-[13px]" style={{ minWidth }}>
-        <thead>
-          <tr className="bg-brand text-white">
-            {headers.map((header) => (
-              <th key={header} scope="col" className="px-2.5 py-3 font-semibold">
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={row[0]} className={`border-t border-rule align-top ${i % 2 ? 'bg-brand/[0.03]' : 'bg-white'}`}>
-              <th scope="row" className="px-2.5 py-3 text-left font-semibold text-black">
-                {row[0]}
-              </th>
-              {row.slice(1).map((cell, index) => (
-                <td key={`${row[0]}-${index}`} className="px-2.5 py-3 leading-snug text-[#1a1a1a]">
-                  {cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="mb-6">
+      <HjFacts headers={headers} rows={rows} />
+    </div>
+  );
+}
+
+/** A provider card repeated inside the guide copy; the whole card is its affiliate link. */
+export function GuideCard({ provider, vertical }: { provider: EdHubProvider; vertical: string }) {
+  return (
+    <div className="my-8">
+      <HjProviderCard card={cardFromEd(provider)} vertical={vertical} placement="list" anchorId={null} />
     </div>
   );
 }

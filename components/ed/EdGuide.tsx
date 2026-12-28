@@ -101,47 +101,22 @@ export function EdGuideCards({
   );
 }
 
-/**
- * Comparison table. The first cell of each row renders as a row header, so the
- * table stays navigable when it scrolls sideways on a phone.
- */
-export function EdGuideTable({
-  headers,
-  rows,
-  minWidth = '46rem',
-}: {
-  headers: string[];
-  rows: string[][];
-  minWidth?: string;
-}) {
+/** Row-and-column facts written out as a list. Guides carry no comparison tables. */
+export function EdGuideTable({ headers, rows }: { headers: string[]; rows: string[][]; minWidth?: string }) {
   return (
-    <div className="mt-4 overflow-x-auto bg-white" style={{ border: '1px solid #e5e7eb', borderRadius: 2 }}>
-      <table className="w-full border-collapse text-left" style={{ minWidth }}>
-        <thead>
-          <tr className="text-white" style={{ backgroundColor: ED_HEADING }}>
-            {headers.map((header) => (
-              <th key={header} scope="col" className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider">
-                {header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row[0]} className="border-t border-neutral-200 align-top even:bg-neutral-50/70">
-              <th scope="row" className="px-4 py-3 text-left text-sm font-bold" style={{ color: ED_HEADING }}>
-                {row[0]}
-              </th>
-              {row.slice(1).map((cell, index) => (
-                <td key={`${row[0]}-${index}`} className="px-4 py-3 text-sm text-neutral-700">
-                  {cell}
-                </td>
-              ))}
-            </tr>
+    <ul className="mt-4 divide-y divide-neutral-200 border-y border-neutral-200">
+      {rows.map((row) => (
+        <li key={row[0]} className="py-3">
+          <p className="text-sm font-bold" style={{ color: ED_HEADING }}>{row[0]}</p>
+          {row.slice(1).map((cell, index) => (
+            <p key={index} className="text-sm text-neutral-700">
+              <span className="font-semibold">{headers[index + 1]}: </span>
+              {cell}
+            </p>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

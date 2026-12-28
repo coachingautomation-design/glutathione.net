@@ -79,6 +79,17 @@ function headline(provider: Provider): string {
 }
 
 /**
+ * Comparison cards only: these keep their reviews and head-to-head pages but are
+ * not listed, and no list shows more than five providers.
+ */
+const NOT_ON_CARDS = new Set(['lttl', 'eden']);
+export const MAX_CARDS = 5;
+
+export function comparisonRoster(providers: Provider[]): Provider[] {
+  return providers.filter((p) => !NOT_ON_CARDS.has(p.slug)).slice(0, MAX_CARDS);
+}
+
+/**
  * Maps an ordered provider list onto hub cards. Rank is the position in the
  * array, so the caller controls the ranking exactly as it does today.
  */
@@ -86,7 +97,7 @@ export function hubProvidersFromProviders(
   providers: Provider[],
   { reviewVertical, votes = {}, positioning = {}, fallbackBestFor = 'Online care' }: HubCardOptions
 ): EdHubProvider[] {
-  return providers.map((provider, index) => ({
+  return comparisonRoster(providers).map((provider, index) => ({
     slug: provider.slug,
     name: provider.name,
     logoUrl: provider.logoUrl ?? '',
