@@ -28,24 +28,24 @@ const VERTICAL_SLUG = 'glutathione-injections';
 const CANONICAL = '/best-glutathione-injections/';
 const META_TITLE = 'Best Glutathione Injections Online (2026): Providers Compared';
 const META_DESCRIPTION =
-  'The best glutathione injection providers online, compared on dose, supply, injection kit, shipping and monthly price. Clinician-prescribed, shipped to your door from $69.';
+  'The best glutathione injection providers online, compared on dose, supply, injection kit, shipping and monthly price. Clinician-prescribed, shipped to your door from $49.';
 
 export async function generateMetadata() {
   return generateBaseMetadata({ title: META_TITLE, description: META_DESCRIPTION, canonical: CANONICAL });
 }
 
 const POSITIONING: Record<string, string> = {
-  system: '2000mg monthly supply from $69',
-  agelessrx: '$99/mo locked in, never increases',
-  readyrx: '2,000mg injection, $99/mo locked in',
-  embody: '$49 first month, 200–2,000mg dosing',
+  embody: 'Winter Sale: $49 first month, then $99',
+  agelessrx: '$50 off first order, from $99/mo',
+  readyrx: 'Up to $80 off, $99/mo locked in',
+  system: '2000mg supply, $59 first month',
   rugiet: '$149/mo, no labs needed to start',
 };
 
 const FAQS = [
   {
     q: 'What are the best glutathione injections online?',
-    a: 'On our scoring, System ranks first for injections: a 2000mg monthly supply with injection supplies included from $69 for the first month (then $133/month). AgelessRx is second as the most established platform, with its injection locked in at $99/month. ReadyRx is third, with a 2,000mg injection at a Black Friday price of $99/month, locked in forever.',
+    a: 'On our scoring, Embody ranks first for injections: $49 for the first month in its Winter Sale, then $99/month, with 200mg to 2,000mg personalised dosing. AgelessRx is second as the most established platform, from $99/month with $50 off the first order. ReadyRx is third, at $99/month locked in forever with up to $80 off today.',
   },
   {
     q: 'Do glutathione injection providers send the needles and syringes?',
@@ -61,7 +61,7 @@ const FAQS = [
   },
   {
     q: 'How much do glutathione injections cost per month?',
-    a: 'Published first-month injection prices on this page run from $49 (Embody, during its sale) to $149 (Rugiet). After the first month, published monthly rates range from $99 (AgelessRx and ReadyRx, locked in; Embody) to $149 (Rugiet).',
+    a: 'Published first-month injection prices on this page run from $49 (Embody) to $149 (Rugiet). After the first month, published monthly rates range from $99 (Embody, AgelessRx and ReadyRx) to $149 (Rugiet).',
   },
   {
     q: 'Are glutathione injections FDA-approved?',
@@ -105,12 +105,12 @@ export default function BestGlutathioneInjectionsPage() {
           {
             name: 'A personalised dose',
             body: 'The clinician picks your dose from a published range rather than giving everyone the same vial.',
-            onPage: 'Embody doses from 200mg to 2,000mg: $49 for the first month, then $99/month.',
+            onPage: 'Embody doses from 200mg to 2,000mg: $49 for the first month in its Winter Sale, then $99/month.',
           },
           {
             name: 'A locked-in price',
             body: 'One monthly price that does not rise after the first month, so there is no renewal step-up to plan for.',
-            onPage: 'AgelessRx and ReadyRx both lock their injection at $99/month.',
+            onPage: 'ReadyRx locks its injection in at $99/month.',
           },
           {
             name: 'Coaching bundled in',
@@ -120,7 +120,7 @@ export default function BestGlutathioneInjectionsPage() {
           {
             name: 'A low first month',
             body: 'A discounted month to try injections before the standard rate starts. Compare the renewal price, not just the opener.',
-            onPage: 'Embody opens at $49, then $99/month; System opens at $69, then $133/month.',
+            onPage: 'Embody opens at $49, then $99/month; System opens at $69, then $133/month, or $59 on its 6-month plan.',
           },
           {
             name: 'More than one format',

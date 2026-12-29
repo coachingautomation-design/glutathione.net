@@ -87,7 +87,7 @@ export default function GlutathionePatchPage() {
           {
             name: 'Weekly injection',
             body: 'Same weekly cadence as the patch, but delivered under the skin rather than through it — a more direct dose in exchange for a needle.',
-            onPage: 'From $99 the first month, then $149/month.',
+            onPage: 'From $99/month on the 3-month plan, with $50 off the first order.',
           },
           {
             name: 'Daily nasal spray',

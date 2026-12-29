@@ -19,7 +19,7 @@ export const GLUTATHIONE_FAQS = [
   },
   {
     q: 'What does glutathione therapy cost?',
-    a: 'Embody has the lowest first month in this comparison at $49 during its pre-Black Friday sale, then $99/month. System starts at $69, rising to $133/month. AgelessRx and ReadyRx both lock their injection at $99/month. Rugiet is a flat $149/month with follow-ups included. Ongoing monthly costs for the injection plans that publish one run $99–$149.',
+    a: 'Embody has the lowest standard first month in this comparison at $49 in its Winter Sale, then $99/month. AgelessRx starts at $99/month with $50 off the first order. ReadyRx is $99/month locked in, with up to $80 off today. System starts at $59 on its 6-month plan or $69, rising to $133/month. Rugiet is a flat $149/month with follow-ups included.',
   },
   {
     q: 'Is compounded glutathione FDA-approved?',

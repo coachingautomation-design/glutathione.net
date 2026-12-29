@@ -36,21 +36,21 @@ const ranked = [...injectionProviders].sort((a, b) => b.rating - a.rating);
 
 /** Why each provider sits where it does: its standout, then its trade-off. */
 const REASONS: Record<string, { standout: string; tradeOff: string }> = {
-  system: {
-    standout: 'Lowest entry ($69) with a 2000mg monthly supply and supplies included',
-    tradeOff: 'Renews at $133/month',
-  },
-  agelessrx: {
-    standout: 'Most established platform (197,000+ customers), three formats',
-    tradeOff: 'Spray and patch priced separately from the injection',
-  },
-  readyrx: {
-    standout: '2,000mg injection at $99/month, locked in forever',
-    tradeOff: 'Black Friday pricing; confirm before you order',
-  },
   embody: {
     standout: '$49 first month, then $99, with 200–2,000mg dosing',
-    tradeOff: 'The $49 first month is a limited-time sale',
+    tradeOff: 'Winter Sale pricing; regularly $149/month',
+  },
+  agelessrx: {
+    standout: 'Most established platform (220,000+ customers), three formats',
+    tradeOff: '$99 starting price applies to the 3-month plan',
+  },
+  readyrx: {
+    standout: '$99/month locked in, up to $80 off today',
+    tradeOff: 'Holiday Offer is limited-time',
+  },
+  system: {
+    standout: '2000mg monthly supply with supplies included, $59 first month on 6-month plan',
+    tradeOff: 'Renews higher: $133/month, or $679 per 6 months',
   },
   rugiet: {
     standout: 'Consult, meds and unlimited follow-ups in one $149/month price',
@@ -65,7 +65,7 @@ const POSITIONING: Record<string, string> = Object.fromEntries(
 const FAQS = [
   {
     q: 'Which glutathione injection provider is ranked #1?',
-    a: `AgelessRx, with an editorial score of ${ranked[0].rating.toFixed(2)}. Its injection is locked in at $99/month so the price never rises, it is the only provider here offering injection, nasal spray and needle-free patch, and it ships free with HSA/FSA accepted. System follows on the lowest entry price ($69 for the first month, then $133/month).`,
+    a: `Embody, with an editorial score of ${ranked[0].rating.toFixed(2)}. Its Winter Sale opens at $49, then $99/month, with personalised dosing from 200mg to 2,000mg, free 1–2 day shipping and no membership fees. AgelessRx follows as the most established platform, with three formats.`,
   },
   {
     q: 'How are glutathione injection providers ranked?',
@@ -77,7 +77,7 @@ const FAQS = [
   },
   {
     q: 'Why is the cheapest provider not ranked first?',
-    a: 'Price is one criterion of four. Embody has the lowest first month ($49) but ranks fourth overall, and System’s $69 first month renews at $133/month. The top three combine a competitive price with clear terms and strong clinical oversight.',
+    a: 'Price is one criterion of four. Embody ranks first and also has the lowest standard first month, but the order below it weighs clinical oversight, formats and convenience alongside price.',
   },
   {
     q: 'How often are the rankings updated?',
@@ -149,18 +149,17 @@ export default function TopRankedGlutathioneInjectionsPage() {
 
             <GuideHeading id="top-three">What separates the top three</GuideHeading>
             <GuideText>
-              System, AgelessRx and ReadyRx all score above 9.7, and each earns it differently. System leads on what it
-              costs to start, $69 for a 2000mg monthly supply with the injection supplies in the box. AgelessRx is the
-              most established name here, with 197,000+ customers and the only lineup that runs from a weekly injection
-              to a nasal spray and a patch, with the injection locked in at $99/month. ReadyRx matches that price with a
-              2,000mg injection at $99/month locked in forever, plus free 1–2 day shipping and HSA/FSA eligibility.
+              Embody, AgelessRx and ReadyRx all score above 9.7, and each earns it differently. Embody leads with a $49
+              Winter Sale first month, then $99, and a dose set between 200mg and 2,000mg. AgelessRx is the most
+              established name here, with 220,000+ customers and the only lineup that runs from a weekly injection to a
+              nasal spray and a patch. ReadyRx locks in $99/month, with up to $80 off today and free 1–2 day shipping.
             </GuideText>
 
             <GuideHeading id="rest">The rest of the list</GuideHeading>
             <GuideText>
-              Embody and Rugiet complete the list. Embody has the lowest first month on the page, $49, then $99/month with
-              personalised dosing. Rugiet is a flat $149/month with the consultation, medication and unlimited follow-ups
-              included.
+              System and Rugiet complete the list. System ships a 2000mg monthly supply with injection supplies, from $59
+              for the first month on its 6-month plan. Rugiet is a flat $149/month with the consultation, medication and
+              unlimited follow-ups included.
             </GuideText>
             <GuideNote title="Ranking by price instead?">
               See the <GuideLink href="/cheapest-glutathione-injections/">cheapest glutathione injections</GuideLink> for

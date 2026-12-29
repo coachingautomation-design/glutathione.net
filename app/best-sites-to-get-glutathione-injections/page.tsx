@@ -35,17 +35,17 @@ export async function generateMetadata() {
 }
 
 const POSITIONING: Record<string, string> = {
-  system: 'Best overall site, from $69',
+  embody: 'Best overall site, $49 first month',
   agelessrx: 'Best for format choice',
   readyrx: 'Best locked-in price, $99/mo',
-  embody: 'Lowest first month, $49',
+  system: '2,000mg supply, $59 first month',
   rugiet: 'Best all-inclusive price, $149/mo',
 };
 
 const FAQS = [
   {
     q: 'What is the best site to get glutathione injections?',
-    a: 'On our scoring, AgelessRx is the best site to get glutathione injections online: an established longevity platform with 197,000+ customers, an injection price locked in at $99/month, free shipping, HSA/FSA accepted, and a choice of injection, nasal spray or needle-free patch. System and ReadyRx are the strongest alternatives.',
+    a: 'On our scoring, Embody is the best site to get glutathione injections online: its Winter Sale opens at $49, then $99/month, with personalised dosing from 200mg to 2,000mg, free 1–2 day shipping and no membership fees. AgelessRx and ReadyRx are the strongest alternatives.',
   },
   {
     q: 'Can you legally buy glutathione injections online?',
@@ -155,7 +155,7 @@ export default function BestSitesToGetGlutathioneInjectionsPage() {
                 { label: 'Step 1', body: 'Choose a site and confirm it serves your state; availability can vary.' },
                 { label: 'Step 2', body: 'Complete the online intake, usually five to ten minutes, with your full health history and current medications.' },
                 { label: 'Step 3', body: 'A licensed clinician reviews it, typically within 24–48 hours, and prescribes only if glutathione is appropriate.' },
-                { label: 'Step 4', body: 'A licensed pharmacy compounds your prescription and ships it; several sites here publish 1–2 day or same-day shipping.' },
+                { label: 'Step 4', body: 'A licensed pharmacy compounds your prescription and ships it; several sites here publish 1–2 day shipping.' },
               ]}
             />
             <GuideText>

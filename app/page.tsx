@@ -25,7 +25,7 @@ const VERTICAL_SLUG = 'glutathione';
 
 const META_TITLE = 'Best Glutathione Injections 2026';
 const META_DESCRIPTION =
-  'Compare the best online glutathione providers of 2026 — clinician-prescribed injection, oral and patch protocols from $69, delivered to your door.';
+  'Compare the best online glutathione providers of 2026 — clinician-prescribed injection, oral and patch protocols from $49, delivered to your door.';
 
 const CANONICAL = '/';
 
@@ -43,10 +43,10 @@ export async function generateMetadata() {
  * publishes.
  */
 const POSITIONING: Record<string, string> = {
-  system: '$69 first month, pause or cancel anytime',
-  agelessrx: '$99/mo locked in, three formats',
-  embody: '$49 first month, then $99',
-  readyrx: '$99/mo, locked in forever',
+  embody: 'Winter Sale: $49 first month, then $99',
+  agelessrx: '$50 off first order, three formats',
+  readyrx: 'Up to $80 off, $99/mo locked in',
+  system: '$59 first month on 6-month plan',
   rugiet: '$149/mo, unlimited follow-ups included',
 };
 
@@ -65,7 +65,7 @@ const PROGRAMME_TYPES = [
   {
     name: 'Subcutaneous injection',
     body: 'A small self-administered injection that bypasses the digestive tract entirely. It is the highest-bioavailability route available for at-home use and the format most of these programmes are built around.',
-    onPage: 'The default format at System, ReadyRx, Embody and Rugiet, and one of the three AgelessRx offers.',
+    onPage: 'The default format at Embody, ReadyRx, System and Rugiet, and one of the three AgelessRx offers.',
   },
   {
     name: 'Needle-free formats',
@@ -75,17 +75,17 @@ const PROGRAMME_TYPES = [
   {
     name: 'Labs-included protocols',
     body: 'Baseline bloodwork before the first dose, and monitoring after it, so the protocol is set against your own numbers rather than a standard plan. The price is higher because the clinical work is inside it.',
-    onPage: 'None of the providers ranked here bundles full lab work into the plan; System includes 20% off a Rythm blood test.',
+    onPage: 'None of the providers ranked here bundles full lab work into the plan.',
   },
   {
     name: 'Flat monthly pricing',
     body: 'One published figure every month, with the consultation and shipping inside it. Nothing to recalculate at renewal and nothing added at checkout.',
-    onPage: 'AgelessRx and ReadyRx both lock their injection at $99/month; Embody is $99/month after a $49 first month.',
+    onPage: 'ReadyRx locks in $99/month; AgelessRx starts at $99/month; Embody is $99/month after a $49 first month.',
   },
   {
     name: 'Low-cost entry',
     body: 'A discounted or low first month to get started, then the standard rate. Useful for trying a provider — the figure to compare across the page is still the ongoing monthly price.',
-    onPage: 'Embody opens at $49 for the first month (then $99), the lowest entry price here; System opens at $69 (then $133).',
+    onPage: 'Embody opens at $49 for the first month (then $99); System opens at $59 on its 6-month plan or $69 (then $133).',
   },
   {
     name: 'Coaching and support bundles',
@@ -230,17 +230,15 @@ export default function GlutathioneHomePage() {
 
             <GuideHeading id="cost">What glutathione therapy costs online</GuideHeading>
             <GuideText>
-              First-month prices on this page run from $49 to $149, and ongoing monthly costs sit between $99 and $149
-              for the injection plans that publish one. Embody has the lowest entry at $49 for the first month during
-              its pre-Black Friday sale, then $99/month. System opens at $69, rising to $133/month. Rugiet charges a flat
-              $149/month. AgelessRx
-              and ReadyRx both lock their injection at $99/month, so the price does not rise after month one. Rugiet&apos;s
-              $149 includes the consultation, medication and unlimited follow-ups.
+              Published monthly prices on this page run from $99 to $149. Embody&apos;s Winter Sale opens at $49 for the
+              first month, then $99/month (regularly $149). AgelessRx starts at $99/month with $50 off the first order,
+              and ReadyRx locks in $99/month with up to $80 off today. System opens at $59 on its 6-month plan or $69,
+              rising to $133/month. Rugiet charges a flat $149/month, including the consultation, medication and
+              unlimited follow-ups.
             </GuideText>
             <GuideText>
-              Check the price you will pay from month two, not just the opening offer: System&apos;s $69 becomes
-              $133/month, Embody&apos;s $49 becomes $99/month, while AgelessRx
-              and ReadyRx keep the injection at $99/month.
+              Check the price you will pay from month two, not just the opening offer, and note when a sale or coupon
+              ends.
             </GuideText>
 
             <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />
@@ -259,13 +257,12 @@ export default function GlutathioneHomePage() {
 
             <GuideHeading id="how-they-compare">How the ranked providers compare</GuideHeading>
             <GuideText>
-              AgelessRx takes the top spot as the most established platform here, and the only one offering three
-              formats — weekly injection, daily nasal spray or a needle-free patch — with the injection locked in at
-              $99/month. ReadyRx ranks second, with a Black Friday price of $99/month locked in forever for a 2,000mg
-              injection, and a nasal spray alongside it. System is third and leads on entry price: $69 for the first
-              month (regularly $133) and a fully online clinician review, which is the least you can commit and still
-              be on a supervised protocol. Embody is fourth, opening at $49 (then $99/month) with personalised
-              200mg–2,000mg dosing and free 1–2 day shipping.
+              Embody takes the top spot: its Winter Sale opens at $49, then $99/month, with personalised 200mg–2,000mg
+              dosing and free 1–2 day shipping. AgelessRx ranks second as the most established platform here and the
+              only one offering three formats, weekly injection, daily nasal spray or needle-free patch, from $99/month
+              for the injection with $50 off the first order. ReadyRx is third, at $99/month locked in forever with up
+              to $80 off today, and a nasal spray alongside its injection. System is fourth, with a 2,000mg monthly
+              supply from $59 for the first month on its 6-month plan.
             </GuideText>
             <GuideText>
               Rugiet completes the list at $149/month, with the consultation, medication and unlimited follow-ups included.

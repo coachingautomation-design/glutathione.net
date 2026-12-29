@@ -31,7 +31,7 @@ const VERTICAL_SLUG = 'glutathione';
 
 const META_TITLE = 'Best Glutathione Injections 2026';
 const META_DESCRIPTION =
-  'Compare the best online glutathione providers of 2026 — clinician-prescribed injection, oral and patch protocols from $69, delivered to your door.';
+  'Compare the best online glutathione providers of 2026 — clinician-prescribed injection, oral and patch protocols from $49, delivered to your door.';
 
 const CANONICAL = '/';
 
@@ -50,13 +50,13 @@ export async function generateMetadata() {
  * publishes.
  */
 const POSITIONING: Record<string, string> = {
-  system: 'Lowest entry price at $69',
-  agelessrx: 'Three formats from $90/month',
-  shed: '20% off month one, coaching included',
+  system: '$59 first month on 6-month plan',
+  agelessrx: '$50 off first order, three formats',
+  shed: 'Coaching and follow-ups included',
   eden: 'From $95, FSA/HSA eligible',
   lttl: 'From $79/month, same price every dose',
-  embody: 'Flat $99/month, 1–2 day shipping',
-  readyrx: 'Injection or spray, no membership',
+  embody: 'Winter Sale: $49 first month, then $99',
+  readyrx: 'Up to $80 off, $99/mo locked in',
   rugiet: '$149/mo, unlimited follow-ups included',
 };
 
@@ -75,7 +75,7 @@ const PROGRAMME_TYPES = [
   {
     name: 'Subcutaneous injection',
     body: 'A small self-administered injection that bypasses the digestive tract entirely. It is the highest-bioavailability route available for at-home use and the format most of these programmes are built around.',
-    onPage: 'The default format at System, Shed, Eden, LTTL and Embody, and one of the three AgelessRx offers.',
+    onPage: 'The default format at Embody, System, Shed, Eden and LTTL, and one of the three AgelessRx offers.',
   },
   {
     name: 'Needle-free formats',
@@ -85,17 +85,17 @@ const PROGRAMME_TYPES = [
   {
     name: 'Labs-included protocols',
     body: 'Baseline bloodwork before the first dose, and monitoring after it, so the protocol is set against your own numbers rather than a standard plan. The price is higher because the clinical work is inside it.',
-    onPage: 'None of the providers ranked here bundles full lab work into the plan; System includes 20% off a Rythm blood test.',
+    onPage: 'None of the providers ranked here bundles full lab work into the plan.',
   },
   {
     name: 'Flat monthly pricing',
     body: 'One published figure every month, with the consultation and shipping inside it. Nothing to recalculate at renewal and nothing added at checkout.',
-    onPage: 'Embody charges a flat $99/month with personalised dosing and free 1–2 day shipping.',
+    onPage: 'ReadyRx locks in $99/month; Embody is $99/month after a $49 first month.',
   },
   {
     name: 'Low-cost entry',
     body: 'A discounted or low first month to get started, then the standard rate. Useful for trying a provider — the figure to compare across the page is still the ongoing monthly price.',
-    onPage: 'System opens at $69 for the first month (reg. $133), the lowest verified entry price here; Shed opens with 20% off and includes health coaching.',
+    onPage: 'Embody opens at $49 for the first month; System opens at $59 on its 6-month plan or $69.',
   },
   {
     name: 'Coaching and support bundles',
@@ -261,11 +261,9 @@ export default function GlutathioneHomePage() {
 
             <EdGuideHeading id="cost">What glutathione therapy costs online</EdGuideHeading>
             <EdGuideText first>
-              Entry prices on this page run from $69 to about $99 for a first month, and ongoing monthly costs across
-              the category typically sit between $90 and $200 depending on format and dose. System is the lowest
-              verified entry at $69, rising to $133/month after the first month; AgelessRx starts at $90/month across
-              three formats; ReadyRx skips a monthly figure entirely, pricing injection or spray at a flat $84 per
-              dose with no membership. Embody charges a flat $99/month with free 1–2 day delivery.
+              First-month prices start at $49 with Embody&apos;s Winter Sale, then $99/month. AgelessRx starts at
+              $99/month with $50 off the first order, ReadyRx locks in $99/month with up to $80 off today, System opens
+              at $59 on its 6-month plan or $69, and Rugiet is a flat $149/month.
             </EdGuideText>
 
             <EdProviderRow provider={providers[0]} duplicate guideCard vertical={VERTICAL_SLUG} />
@@ -284,16 +282,12 @@ export default function GlutathioneHomePage() {
 
             <EdGuideHeading id="how-they-compare">How the ranked providers compare</EdGuideHeading>
             <EdGuideText first>
-              AgelessRx takes the top spot as the most established platform here, and the only one offering three
-              formats — weekly injection, daily nasal spray or a needle-free patch — from $90/month. ReadyRx ranks
-              second, the only other provider here offering a nasal spray alongside its injection, priced per dose at
-              $84 with no monthly membership to cancel. System is third and leads on entry price: $69 for the first
-              month (regularly $133) and a fully online clinician review. Embody is fourth, with a flat $99/month,
-              personalised 200mg–2000mg dosing and free 1–2 day shipping.
+              Embody takes the top spot with its Winter Sale, $49 then $99/month, and personalised 200mg–2,000mg dosing.
+              AgelessRx ranks second, the most established platform here, with three formats. ReadyRx is third at
+              $99/month locked in, System fourth with a 2,000mg monthly supply, and Rugiet fifth at $149/month.
             </EdGuideText>
             <EdGuideText>
-              Below those, Shed opens at 20% off the first month with health
-              coaching in the base plan.
+              Below those, Shed starts at $119/month with health coaching in the base plan.
             </EdGuideText>
 
             <EdGuideHeading id="getting-started">How to get started</EdGuideHeading>

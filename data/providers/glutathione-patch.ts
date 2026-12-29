@@ -24,14 +24,14 @@ export const glutathionePatchProviders: Provider[] = [
     features: [
       'Pay only if approved, free shipping',
       'One patch a week, whole-body support',
-      'Trusted by 197,000+ customers',
+      'Trusted by 220,000+ customers',
     ],
     pros: [
       'Completely needle-free — no injection, no daily spray',
       'Whole-body support, not a single-system focus',
       'Just one patch a week — the lowest-effort routine of AgelessRx\'s three formats',
       'Pay only if a licensed provider approves, free shipping either way',
-      'Backed by an established longevity platform with 197,000+ customers served',
+      'Backed by an established longevity platform with 220,000+ customers served',
     ],
     cons: [
       'Billed quarterly at $180 per kit rather than a simple monthly figure',

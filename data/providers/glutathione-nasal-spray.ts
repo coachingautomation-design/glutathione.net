@@ -28,14 +28,14 @@ export const glutathioneNasalSprayProviders: Provider[] = [
     features: [
       'Pay only if approved, free shipping',
       'Studied for raising brain glutathione',
-      'Trusted by 197,000+ customers',
+      'Trusted by 220,000+ customers',
     ],
     pros: [
       'Needle-free — a spray, not an injection',
       'Intranasal route studied for raising glutathione levels in the brain specifically',
       'Simple once-daily routine, no self-injection technique to learn',
       'Pay only if a licensed provider approves, free shipping either way',
-      'Backed by an established longevity platform with 197,000+ customers served',
+      'Backed by an established longevity platform with 220,000+ customers served',
     ],
     cons: [
       'Compounded glutathione, not an FDA-approved finished product',
@@ -64,15 +64,15 @@ export const glutathioneNasalSprayProviders: Provider[] = [
   },
   {
     // Rating/stars carried over from ReadyRx's shared entry in ./glutathione.ts
-    // (lib/ratings.ts RATING_MAP position 7), not a hand-picked number.
+    // (third place on the main comparison), not a hand-picked number.
     slug: 'readyrx',
     name: 'ReadyRx',
     logoText: 'ReadyRx',
     logoUrl: '/logos/readyrx.svg',
-    rating: 8.96,
-    stars: 4.48,
-    tagline: '$84 per Dose — No Membership',
-    shortDescription: 'ReadyRx offers clinician-prescribed glutathione nasal spray priced per dose at $84, with no recurring monthly membership required. Every order includes a 100% online consultation with a licensed provider and free 1–2 day shipping, and you can cancel anytime.',
+    rating: 9.74,
+    stars: 4.87,
+    tagline: 'From $104/mo, No Membership',
+    shortDescription: 'ReadyRx offers clinician-prescribed glutathione nasal spray starting at $104/month, with no membership fee. Every order includes a 100% online consultation with a licensed provider and free 1–2 day shipping, and you can cancel anytime.',
     badges: ['No Membership', 'Format Choice'],
     affiliate: {
       url: 'https://www.dpy84ben.com/6MW5NB/SL1HB/',
@@ -84,26 +84,26 @@ export const glutathioneNasalSprayProviders: Provider[] = [
       '100% online licensed consult',
     ],
     pros: [
-      'No recurring monthly membership — pay per dose, cancel anytime',
+      'No membership fee, cancel anytime',
       '100% online consultation with a licensed provider',
       'Free shipping with 1–2 day delivery',
       'HSA/FSA eligible',
       'Also offers an injectable format if you want to switch routes later',
     ],
     cons: [
-      'No flat monthly subscription price — cost is per dose',
+      'The $104 figure is a starting price; confirm yours at intake',
       'Compounded glutathione, not an FDA-approved finished product',
     ],
-    priceRange: 'From $84 per dose',
+    priceRange: 'From $104/month',
     bestFor: 'Patients who want a needle-free nasal spray without committing to a recurring monthly membership',
     faq: [
       {
         question: 'How much does ReadyRx\'s nasal spray cost?',
-        answer: 'ReadyRx prices its glutathione nasal spray at $84 per dose, with no recurring monthly membership fee. You can cancel anytime.',
+        answer: 'ReadyRx lists its glutathione nasal spray from $104/month, with no membership fee. You can cancel anytime.',
       },
       {
-        question: 'Does ReadyRx\'s nasal spray require a subscription?',
-        answer: 'No. ReadyRx prices the spray per dose rather than as a flat monthly subscription, so you pay $84 each time rather than committing to a recurring membership.',
+        question: 'Does ReadyRx\'s nasal spray require a membership?',
+        answer: 'No membership fee applies. Treatment plans are subscriptions that you can cancel at any time.',
       },
       {
         question: 'How fast does ReadyRx ship the nasal spray?',
