@@ -73,7 +73,7 @@ export default function GlutathioneNasalSprayPage() {
           {
             name: 'Weekly injection',
             body: 'Bypasses the nose entirely for a more direct, whole-body dose — the trade is a weekly self-injection instead of a daily spray.',
-            onPage: 'From $99 the first month, then $149/month.',
+            onPage: 'From $99/month on the 3-month plan, with $50 off the first order.',
           },
           {
             name: 'Needle-free patch',
@@ -108,7 +108,7 @@ export default function GlutathioneNasalSprayPage() {
             </GuideText>
             <GuideText>
               AgelessRx sells a spray alongside its injection and patch, priced as a monthly subscription. ReadyRx
-              also offers a spray, priced per dose with no recurring membership instead. Both also sell an injectable
+              also offers a spray, with no membership fee. Both also sell an injectable
               format — see how the full formularies stack up in{' '}
               <GuideLink href="/">our full glutathione comparison</GuideLink>.
             </GuideText>
@@ -126,9 +126,7 @@ export default function GlutathioneNasalSprayPage() {
             <GuideText>
               AgelessRx prices the spray at $90 for the first month, then $110/month. Spread across a 30-day month
               that's roughly $3/day to start, stepping up to about $3.67/day once the introductory rate ends. ReadyRx
-              instead prices its spray at $84 per dose with no recurring membership — cheaper per dose if you use it
-              less than roughly daily, but worth comparing against your actual usage rather than the flat monthly
-              figure alone. The online medical evaluation and shipping are already inside every number here.
+              lists its spray from $104/month with no membership fee. The online medical evaluation and shipping are already inside every number here.
             </GuideText>
 
             <GuideCard provider={providers[0]} vertical={VERTICAL_SLUG} />

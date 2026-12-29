@@ -28,7 +28,7 @@ const VERTICAL_SLUG = 'glutathione-injections-affordable';
 const CANONICAL = '/affordable-glutathione-injections/';
 const META_TITLE = 'Affordable Glutathione Injections (2026): Six-Month Costs Compared';
 const META_DESCRIPTION =
-  'Affordable glutathione injections online, ranked by what six months actually costs at each provider’s published price, not just the first-month discount. Locked-in plans from $99/month.';
+  'Affordable glutathione injections online, ranked by what six months actually costs at each provider’s published price, not just the first-month discount. Plans from $99/month.';
 
 export async function generateMetadata() {
   return generateBaseMetadata({ title: META_TITLE, description: META_DESCRIPTION, canonical: CANONICAL });
@@ -59,7 +59,7 @@ const POSITIONING: Record<string, string> = {
 const FAQS = [
   {
     q: 'What is the most affordable glutathione injection online?',
-    a: `Over six months at published prices, Embody is the most affordable injection on this page at ${usd(sixMonthInjectionCost('embody'))}: $49 for the first month during its pre-Black Friday sale, then $99/month, with free 1–2 day shipping and no membership fees. AgelessRx and ReadyRx follow at ${usd(sixMonthInjectionCost('agelessrx'))} each, locked in at $99/month.`,
+    a: `Over six months at published prices, Embody is the most affordable injection on this page at ${usd(sixMonthInjectionCost('embody'))}: $49 for the first month in its Winter Sale, then $99/month, with free 1–2 day shipping and no membership fees. AgelessRx and ReadyRx follow at ${usd(sixMonthInjectionCost('agelessrx'))} each, before their one-time discounts.`,
   },
   {
     q: 'Why rank by six-month cost instead of the first-month price?',
@@ -67,11 +67,11 @@ const FAQS = [
   },
   {
     q: 'How much does glutathione injection therapy cost per year?',
-    a: 'At published rates, twelve months ranges from $1,138 on Embody ($49, then $99/month) and $1,188 on AgelessRx or ReadyRx ($99/month locked in), to $1,532 on System ($69, then $133/month).',
+    a: 'At published rates, twelve months ranges from $1,138 on Embody ($49, then $99/month, if the Winter Sale rate holds) and $1,188 on AgelessRx or ReadyRx ($99/month, before one-time discounts), to $1,532 on System’s monthly pricing ($69, then $133/month).',
   },
   {
     q: 'Is a flat monthly price better than a first-month discount?',
-    a: 'If you plan to stay on a protocol for more than two or three months, usually yes. AgelessRx and ReadyRx lock the injection at $99/month, which over six months works out cheaper than System’s $69 opener followed by $133/month.',
+    a: 'If you plan to stay on a protocol for more than two or three months, usually yes. ReadyRx locks the injection at $99/month, which over six months works out cheaper than System’s $69 opener followed by $133/month. System’s 6-month plan narrows the gap at $625 upfront.',
   },
   {
     q: 'Does insurance cover glutathione injections?',
@@ -79,7 +79,7 @@ const FAQS = [
   },
   {
     q: 'What makes a glutathione provider good value rather than just cheap?',
-    a: 'What sits inside the price. System includes injection supplies and a blood-test discount, Embody includes the telemed visit and 1–2 day shipping, and Rugiet includes unlimited provider follow-ups. A low price with none of that, or with no clinician review, is not a saving.',
+    a: 'What sits inside the price. System includes injection supplies, Embody includes the telemed visit and 1–2 day shipping, and Rugiet includes unlimited provider follow-ups. A low price with none of that, or with no clinician review, is not a saving.',
   },
 ];
 
@@ -157,10 +157,9 @@ export default function AffordableGlutathioneInjectionsPage() {
 
             <GuideHeading id="flat-vs-intro">Flat rates vs. introductory offers</GuideHeading>
             <GuideText>
-              Two pricing models run through this market. Locked-in plans, like AgelessRx&apos;s and ReadyRx&apos;s
-              $99/month injections, charge the same every month. Introductory offers, like Embody&apos;s $49 first
-              month (then $99), System&apos;s $69 (then $133), are cheaper to start and
-              dearer to keep.
+              Two pricing models run through this market. Flat plans, like ReadyRx&apos;s locked $99/month, charge the
+              same every month. Introductory offers, like Embody&apos;s $49 first month (then $99) or System&apos;s $69
+              (then $133), are cheaper to start. System also sells six months upfront for $625.
             </GuideText>
             <GuideNote title="Where the lines cross">
               On published prices, a $99 flat plan overtakes a $69-then-$133 plan from the second month, and the gap
